@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
 import { useLang } from "@/components/language-provider";
 import { translations } from "@/lib/translations";
 import { SiteHeader } from "@/components/site-header";
@@ -142,23 +141,8 @@ export default function Bio() {
         </div>
       </div>
 
-      {/* Opener video, inset by the site padding (px-6) on all four sides, right before the Works list.
-          The intro above uses the site padding (py-6) top and bottom, so the video follows right after. */}
-      <Reveal>
-        <div className="border-t border-border p-6">
-          <video
-            src={asset("/videos/home-opener.mp4")}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="mx-auto block h-auto w-[75%]"
-          />
-        </div>
-      </Reveal>
-
-      {/* Works */}
-      <div id="projects" className="border-t border-border">
+      {/* Works. The opener used to sit here, so this gap keeps the intro and the first module apart. */}
+      <div id="projects" className="mt-16 border-t border-border lg:mt-24">
         <Reveal>
           <div className="px-6 py-3 border-b border-border">
             <span className="text-sm text-foreground/30">{t.common.worksSection}</span>
@@ -167,8 +151,8 @@ export default function Bio() {
         {projects.map((p) => <ProjectRow key={p.name} project={p} />)}
       </div>
 
-      {/* Experience */}
-      <div id="experience" className="mt-16 lg:mt-20">
+      {/* Experience. Wider than the other section gaps, between the first and second modules. */}
+      <div id="experience" className="mt-24 lg:mt-36">
         <Reveal>
           <ModuleHeader label={t.experience.past} />
         </Reveal>
@@ -250,6 +234,20 @@ export default function Bio() {
           </Reveal>
         </div>
       </div>
+
+      {/* Automatic opener, after Professional Skills. */}
+      <Reveal>
+        <div className="mt-16 border-t border-border p-6 lg:mt-24">
+          <video
+            src={asset("/videos/home-opener.mp4")}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="mx-auto block h-auto w-[75%]"
+          />
+        </div>
+      </Reveal>
 
       <Reveal>
         <p className="mt-16 px-6 text-sm text-muted pb-8">{t.copyright}</p>
