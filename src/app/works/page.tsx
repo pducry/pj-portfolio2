@@ -141,8 +141,8 @@ export default function Bio() {
         </div>
       </div>
 
-      {/* Works. The opener used to sit here, so this gap keeps the intro and the first module apart. */}
-      <div id="projects" className="mt-16 border-t border-border lg:mt-24">
+      {/* Works. 80px more than the previous 64px / 96px gap under the hero. */}
+      <div id="projects" className="mt-[144px] border-t border-border lg:mt-[176px]">
         <Reveal>
           <div className="px-6 py-3 border-b border-border">
             <span className="text-sm text-foreground/30">{t.common.worksSection}</span>
@@ -151,8 +151,8 @@ export default function Bio() {
         {projects.map((p) => <ProjectRow key={p.name} project={p} />)}
       </div>
 
-      {/* Experience. Another 80px on the 196/244 gap: 276px below desktop, 324px from it. */}
-      <div id="experience" className="mt-[276px] lg:mt-[324px]">
+      {/* Experience. Restored to the gap before the extra 80px. */}
+      <div id="experience" className="mt-[196px] lg:mt-[244px]">
         <Reveal>
           <ModuleHeader label={t.experience.past} />
         </Reveal>
