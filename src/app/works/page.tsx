@@ -151,8 +151,8 @@ export default function Bio() {
         {projects.map((p) => <ProjectRow key={p.name} project={p} />)}
       </div>
 
-      {/* Experience. Wider than the other section gaps, between the first and second modules. */}
-      <div id="experience" className="mt-24 lg:mt-36">
+      {/* Experience. Previous gap was 96px / 144px; this adds 60px between Works and Professional Experience. */}
+      <div id="experience" className="mt-[156px] lg:mt-[204px]">
         <Reveal>
           <ModuleHeader label={t.experience.past} />
         </Reveal>
