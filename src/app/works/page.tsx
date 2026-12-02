@@ -141,7 +141,7 @@ export default function Bio() {
         </div>
       </div>
 
-      {/* Works. 50px more than the previous 144px / 176px gap under the hero. */}
+      {/* Works. Hero gap is 194px, and 226px from the desktop breakpoint. */}
       <div id="projects" className="mt-[194px] border-t border-border lg:mt-[226px]">
         <Reveal>
           <div className="px-6 py-3 border-b border-border">
