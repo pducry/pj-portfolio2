@@ -235,16 +235,16 @@ export default function Bio() {
         </div>
       </div>
 
-      {/* Automatic opener, after Professional Skills. */}
+      {/* Automatic opener, after Professional Skills. Full width; each still is 0.15s longer than the original reel. */}
       <Reveal>
-        <div className="mt-16 border-t border-border p-6 lg:mt-20">
+        <div className="mt-16 border-t border-border lg:mt-20">
           <video
             src={asset("/videos/home-opener.mp4")}
             autoPlay
             muted
             loop
             playsInline
-            className="mx-auto block h-auto w-[75%]"
+            className="block h-auto w-full"
           />
         </div>
       </Reveal>
