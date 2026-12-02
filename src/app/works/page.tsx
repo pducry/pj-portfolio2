@@ -151,8 +151,8 @@ export default function Bio() {
         {projects.map((p) => <ProjectRow key={p.name} project={p} />)}
       </div>
 
-      {/* Experience. Restored to the gap before the extra 80px. */}
-      <div id="experience" className="mt-[196px] lg:mt-[244px]">
+      {/* Experience. Same gap as the later modules: 64px, 80px from the desktop breakpoint. */}
+      <div id="experience" className="mt-16 lg:mt-20">
         <Reveal>
           <ModuleHeader label={t.experience.past} />
         </Reveal>
@@ -237,7 +237,7 @@ export default function Bio() {
 
       {/* Automatic opener, after Professional Skills. */}
       <Reveal>
-        <div className="mt-16 border-t border-border p-6 lg:mt-24">
+        <div className="mt-16 border-t border-border p-6 lg:mt-20">
           <video
             src={asset("/videos/home-opener.mp4")}
             autoPlay
@@ -250,7 +250,7 @@ export default function Bio() {
       </Reveal>
 
       <Reveal>
-        <p className="mt-16 border-t border-border px-6 pt-6 pb-8 text-sm text-muted">{t.copyright}</p>
+        <p className="mt-16 border-t border-border px-6 pt-6 pb-8 text-sm text-muted lg:mt-20">{t.copyright}</p>
       </Reveal>
     </div>
   );
