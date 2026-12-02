@@ -250,7 +250,7 @@ export default function Bio() {
       </Reveal>
 
       <Reveal>
-        <p className="mt-16 px-6 text-sm text-muted pb-8">{t.copyright}</p>
+        <p className="mt-16 border-t border-border px-6 pt-6 pb-8 text-sm text-muted">{t.copyright}</p>
       </Reveal>
     </div>
   );
