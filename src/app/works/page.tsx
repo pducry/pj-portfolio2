@@ -141,8 +141,8 @@ export default function Bio() {
         </div>
       </div>
 
-      {/* Works. 80px more than the previous 64px / 96px gap under the hero. */}
-      <div id="projects" className="mt-[144px] border-t border-border lg:mt-[176px]">
+      {/* Works. 50px more than the previous 144px / 176px gap under the hero. */}
+      <div id="projects" className="mt-[194px] border-t border-border lg:mt-[226px]">
         <Reveal>
           <div className="px-6 py-3 border-b border-border">
             <span className="text-sm text-foreground/30">{t.common.worksSection}</span>
