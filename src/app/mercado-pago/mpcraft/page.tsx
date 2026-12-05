@@ -36,8 +36,20 @@ function MPCraftContent() {
         <span className="text-sm text-muted whitespace-nowrap">{t.roles["Design Manager"]}</span>
       </div>
 
+      <div className="border-t border-b border-border">
+        <Image
+          src={asset("/projects/mpcraft/mpcraft_hero.png")}
+          alt="MPCraft poster, 2026"
+          width={2880}
+          height={1800}
+          className="w-full h-auto"
+          sizes="100vw"
+          priority
+        />
+      </div>
+
       {/* Intro */}
-      <div className="px-6 border-t border-b border-border py-16">
+      <div className="px-6 border-b border-border py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{mp.intro1}</p>
           <p className="text-base leading-snug text-foreground/70">{mp.intro2}</p>
@@ -115,20 +127,6 @@ function MPCraftContent() {
               </div>
             ))}
           </div>
-        </div>
-      </Reveal>
-
-      {/* Closing image */}
-      <Reveal>
-        <div className="mt-16 border-t border-b border-border">
-          <Image
-            src={asset("/projects/mpcraft/mpcraft_hero.png")}
-            alt="MPCraft"
-            width={2880}
-            height={1800}
-            className="w-full h-auto"
-            sizes="100vw"
-          />
         </div>
       </Reveal>
 
