@@ -19,7 +19,7 @@ type Line = HTMLElement & {
 
 /**
  * List text appearance, as on Studio Blunt's lists, played large enough to read.
- * A row lights up and types itself in, left to right, the first time it enters.
+ * A row types itself in, left to right, the first time it enters.
  * Scrolling up into the header deletes it from the right, and scrolling back
  * types it in again. Rows opt in with data-list-line.
  */
@@ -109,16 +109,12 @@ export function ListAppear({ children }: { children: ReactNode }) {
         (el) => !el.classList.contains("list-caret")
       );
       if (active) {
-        line.style.backgroundColor = "color-mix(in srgb, var(--foreground) 16%, transparent)";
-        line.style.boxShadow = "inset 4px 0 0 var(--foreground)";
         text.forEach((el) => {
           if (el.dataset.listColor == null) el.dataset.listColor = el.style.color;
           el.style.color = "var(--foreground)";
         });
         return;
       }
-      line.style.backgroundColor = "";
-      line.style.boxShadow = "";
       text.forEach((el) => {
         if (el.dataset.listColor == null) return;
         el.style.color = el.dataset.listColor;
@@ -130,7 +126,6 @@ export function ListAppear({ children }: { children: ReactNode }) {
       line._caret?.remove();
       line._caret = null;
       paint(line, false);
-      line.style.transition = "";
       line.style.minHeight = "";
       (line._nodes || []).forEach((node) => {
         if (node.isConnected && node._full != null) node.data = node._full;
@@ -153,7 +148,6 @@ export function ListAppear({ children }: { children: ReactNode }) {
         if (label) named.setAttribute("aria-label", label);
       }
       lockHeight(line);
-      line.style.transition = "background-color .35s ease, box-shadow .35s ease";
       line._phase = "wait";
       line._del = false;
       show(line, 0, false);
