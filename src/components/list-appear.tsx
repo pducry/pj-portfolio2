@@ -2,7 +2,9 @@
 
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 
-const ZONE = 56;
+const ZONE = 88;
+const STAGGER = 120;
+const BATCH_WINDOW = 360;
 
 type TextNode = Text & { _full?: string };
 type Line = HTMLElement & {
@@ -16,8 +18,8 @@ type Line = HTMLElement & {
 };
 
 /**
- * List text appearance, as on Studio Blunt's lists.
- * A row types itself in, left to right, the first time it enters the screen.
+ * List text appearance, as on Studio Blunt's lists, played large enough to read.
+ * A row lights up and types itself in, left to right, the first time it enters.
  * Scrolling up into the header deletes it from the right, and scrolling back
  * types it in again. Rows opt in with data-list-line.
  */
@@ -38,8 +40,16 @@ export function ListAppear({ children }: { children: ReactNode }) {
       while (node) {
         const parent = node.parentElement;
         if (parent && !parent.classList.contains("list-caret")) {
-          const style = getComputedStyle(parent);
-          const shown = style.display !== "none" && style.visibility !== "hidden";
+          let shown = true;
+          let ancestor: Element | null = parent;
+          while (ancestor && ancestor !== line) {
+            const style = getComputedStyle(ancestor);
+            if (style.display === "none" || style.visibility === "hidden") {
+              shown = false;
+              break;
+            }
+            ancestor = ancestor.parentElement;
+          }
           if (shown && (node._full != null || node.data.trim())) {
             if (node._full == null) node._full = node.data;
             found.push(node);
@@ -72,25 +82,55 @@ export function ListAppear({ children }: { children: ReactNode }) {
         if (count > 0) last = node;
       }
       let mark = line._caret;
-      if (caret && last) {
+      const anchor = last || nodes[0];
+      if (caret && anchor) {
         if (!mark) {
           mark = document.createElement("span");
           mark.className = "list-caret";
           mark.setAttribute("aria-hidden", "true");
           mark.style.cssText =
-            "display:inline-block;width:.55em;height:1em;margin-left:1px;vertical-align:-.15em;background:currentColor";
+            "display:inline-block;width:.72em;height:1.25em;margin-left:4px;vertical-align:-.24em;background:var(--foreground);box-shadow:0 0 0 2px var(--background)";
           line._caret = mark;
         }
-        if (mark.previousSibling !== last) last.after(mark);
+        if (last) {
+          if (mark.previousSibling !== last) last.after(mark);
+        } else if (mark.nextSibling !== anchor) {
+          anchor.before(mark);
+        }
       } else if (mark) {
         mark.remove();
         line._caret = null;
       }
+      paint(line, Boolean(caret && anchor));
+    };
+
+    const paint = (line: Line, active: boolean) => {
+      const text = [line, ...Array.from(line.querySelectorAll<HTMLElement>("span, p"))].filter(
+        (el) => !el.classList.contains("list-caret")
+      );
+      if (active) {
+        line.style.backgroundColor = "color-mix(in srgb, var(--foreground) 16%, transparent)";
+        line.style.boxShadow = "inset 4px 0 0 var(--foreground)";
+        text.forEach((el) => {
+          if (el.dataset.listColor == null) el.dataset.listColor = el.style.color;
+          el.style.color = "var(--foreground)";
+        });
+        return;
+      }
+      line.style.backgroundColor = "";
+      line.style.boxShadow = "";
+      text.forEach((el) => {
+        if (el.dataset.listColor == null) return;
+        el.style.color = el.dataset.listColor;
+        delete el.dataset.listColor;
+      });
     };
 
     const restore = (line: Line) => {
       line._caret?.remove();
       line._caret = null;
+      paint(line, false);
+      line.style.transition = "";
       line.style.minHeight = "";
       (line._nodes || []).forEach((node) => {
         if (node.isConnected && node._full != null) node.data = node._full;
@@ -113,6 +153,7 @@ export function ListAppear({ children }: { children: ReactNode }) {
         if (label) named.setAttribute("aria-label", label);
       }
       lockHeight(line);
+      line.style.transition = "background-color .35s ease, box-shadow .35s ease";
       line._phase = "wait";
       line._del = false;
       show(line, 0, false);
@@ -161,12 +202,12 @@ export function ListAppear({ children }: { children: ReactNode }) {
     const startType = (line: Line, delay: number) => {
       capture(line);
       line._phase = "typing";
-      const duration = Math.max(140, Math.min(380, (line._total || 0) * 3));
+      const duration = Math.max(700, Math.min(1200, (line._total || 0) * 22));
       let started = 0;
       line._type = (now) => {
         if (!started) started = now + delay;
         if (now < started) {
-          show(line, 0, false);
+          show(line, 0, true);
           return false;
         }
         const p = Math.min(1, (now - started) / duration);
@@ -191,9 +232,9 @@ export function ListAppear({ children }: { children: ReactNode }) {
             observer.unobserve(line);
             if (line._phase !== "wait") return;
             const now = performance.now();
-            if (now - batchAt > 120) batch = 0;
+            if (now - batchAt > BATCH_WINDOW) batch = 0;
             batchAt = now;
-            startType(line, Math.min(batch, 16) * 30);
+            startType(line, Math.min(batch, 12) * STAGGER);
             batch += 1;
           });
       },
