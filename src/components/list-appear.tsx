@@ -63,14 +63,14 @@ export function ListAppear({ children }: { children: ReactNode }) {
       line._p = p;
       let keep = Math.round(total * p);
       let last: TextNode | null = null;
-      nodes.forEach((node) => {
+      for (const node of nodes) {
         const full = node._full || "";
         const count = Math.min(full.length, Math.max(0, keep));
         keep -= count;
         const next = full.slice(0, count);
         if (node.data !== next) node.data = next;
         if (count > 0) last = node;
-      });
+      }
       let mark = line._caret;
       if (caret && last) {
         if (!mark) {
