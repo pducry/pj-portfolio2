@@ -2,7 +2,6 @@
 
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 
-const ZONE = 88;
 const STAGGER = 120;
 const BATCH_WINDOW = 360;
 
@@ -12,16 +11,14 @@ type Line = HTMLElement & {
   _total?: number;
   _p?: number;
   _phase?: "wait" | "typing" | "live";
-  _del?: boolean;
   _type?: ((now: number) => boolean) | null;
   _caret?: HTMLSpanElement | null;
 };
 
 /**
  * List text appearance, as on Studio Blunt's lists, played large enough to read.
- * A row types itself in, left to right, the first time it enters.
- * Scrolling up into the header deletes it from the right, and scrolling back
- * types it in again. Rows opt in with data-list-line.
+ * A row types itself in, left to right, the first time it enters, and stays.
+ * Rows opt in with data-list-line.
  */
 export function ListAppear({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -149,39 +146,18 @@ export function ListAppear({ children }: { children: ReactNode }) {
       }
       lockHeight(line);
       line._phase = "wait";
-      line._del = false;
       show(line, 0, false);
     });
 
     let raf = 0;
     let running = false;
 
-    const edge = () => {
-      const header = document.querySelector("header");
-      return header ? header.getBoundingClientRect().bottom : 0;
-    };
-
-    const applyScroll = (line: Line) => {
-      const y = line.getBoundingClientRect().top;
-      const from = edge();
-      if (y > from + ZONE + 4 && !line._del) {
-        if (line._p !== 1) show(line, 1, false);
-        return;
-      }
-      const deleted = Math.max(0, Math.min(1, (from + ZONE - y) / ZONE));
-      show(line, 1 - deleted, deleted > 0 && deleted < 1);
-      line._del = deleted > 0;
-    };
-
     const frame = (now: number) => {
       let typing = false;
       lines().forEach((line) => {
-        if (line._type) {
-          if (line._type(now)) line._type = null;
-          else typing = true;
-        } else if (line._phase === "live") {
-          applyScroll(line);
-        }
+        if (!line._type) return;
+        if (line._type(now)) line._type = null;
+        else typing = true;
       });
       if (typing) raf = requestAnimationFrame(frame);
       else running = false;
@@ -208,7 +184,7 @@ export function ListAppear({ children }: { children: ReactNode }) {
         show(line, p, p < 1);
         if (p < 1) return false;
         line._phase = "live";
-        applyScroll(line);
+        show(line, 1, false);
         return true;
       };
       kick();
@@ -236,27 +212,22 @@ export function ListAppear({ children }: { children: ReactNode }) {
     );
 
     lines().forEach((line) => observer.observe(line));
-    window.addEventListener("scroll", kick, { passive: true });
     const onResize = () => {
       lines().forEach((line) => {
         line._nodes = undefined;
         capture(line);
         if (line._phase === "wait") show(line, 0, false);
         else if (line._phase === "live") {
-          if (line._p === 1) {
-            line.style.minHeight = "";
-            lockHeight(line);
-          }
-          applyScroll(line);
-        }
-        else if (line._p != null) show(line, line._p, line._phase === "typing" && line._p < 1);
+          line.style.minHeight = "";
+          lockHeight(line);
+          show(line, 1, false);
+        } else if (line._p != null) show(line, line._p, line._phase === "typing" && line._p < 1);
       });
     };
     window.addEventListener("resize", onResize);
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", kick);
       window.removeEventListener("resize", onResize);
       cancelAnimationFrame(raf);
       lines().forEach(restore);
