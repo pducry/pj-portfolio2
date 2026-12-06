@@ -5,7 +5,7 @@ import { useLang } from "@/components/language-provider";
 import { translations } from "@/lib/translations";
 import { SiteHeader } from "@/components/site-header";
 import { Reveal } from "@/components/reveal";
-import { ListStretch } from "@/components/list-stretch";
+import { ImageTrail } from "@/components/image-trail";
 import { asset } from "@/lib/asset";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
@@ -100,11 +100,7 @@ function ProjectRow({ project }: { project: Project }) {
     </div>
   );
 
-  return (
-    <div data-stretch-row>
-      {linked ? <Link href={project.href!}>{inner}</Link> : <div>{inner}</div>}
-    </div>
-  );
+  return linked ? <Link href={project.href!}>{inner}</Link> : <div>{inner}</div>;
 }
 
 // ─── Page ────────────────────────────────────────────────────────────────────
@@ -116,8 +112,9 @@ export default function Bio() {
   return (
     <div className="animate-fade-in">
       <SiteHeader />
+      <ImageTrail />
 
-      {/* Intro */}
+      {/* Intro — lateral overlapping picture trail is active while this first screen is up */}
       <div className="px-6 py-6">
         <div className="max-w-xl space-y-6">
           <p className="text-2xl lg:text-[22px] leading-snug text-foreground/75">{t.bio.p1}</p>
@@ -142,7 +139,6 @@ export default function Bio() {
         </div>
       </div>
 
-      <ListStretch>
       {/* Works. Hero gap is 194px, and 226px from the desktop breakpoint. */}
       <div id="projects" className="mt-[194px] border-t border-border lg:mt-[226px]">
         <Reveal>
@@ -159,7 +155,7 @@ export default function Bio() {
           <ModuleHeader label={t.experience.past} />
         </Reveal>
         {experience.map((entry) => (
-          <div key={entry.company} data-stretch-row>
+          <div key={entry.company}>
             <div className="grid items-baseline gap-x-6 border-b border-border px-6 py-6 grid-cols-[80px_1fr] lg:grid-cols-[120px_180px_1fr]">
               <span className="text-sm text-muted tabular-nums whitespace-nowrap">{entry.years}</span>
               <span className="hidden lg:block text-sm text-muted whitespace-nowrap">{t.roles[entry.role as keyof typeof t.roles]}</span>
@@ -191,7 +187,7 @@ export default function Bio() {
               <span className="text-sm text-foreground/30">{t.footer.skills}</span>
             </div>
             <div className="px-6 lg:px-0 py-6 lg:py-0 space-y-3 lg:space-y-4">
-              {t.skills.map((s) => <p key={s} data-stretch-row className="text-base text-foreground/60">{s}</p>)}
+              {t.skills.map((s) => <p key={s} className="text-base text-foreground/60">{s}</p>)}
             </div>
           </div>
 
@@ -201,7 +197,7 @@ export default function Bio() {
               <span className="text-sm text-foreground/30">{t.footer.recognition}</span>
             </div>
             <div className="px-6 lg:px-0 py-6 lg:py-0 space-y-3 lg:space-y-4">
-              {recognition.map((r) => <p key={r} data-stretch-row className="text-base text-foreground/60">{r}</p>)}
+              {recognition.map((r) => <p key={r} className="text-base text-foreground/60">{r}</p>)}
             </div>
           </div>
 
@@ -211,7 +207,7 @@ export default function Bio() {
               <span className="text-sm text-foreground/30">{t.footer.clients}</span>
             </div>
             <div className="px-6 lg:px-0 py-6 lg:py-0 space-y-3 lg:space-y-4">
-              {clients.map((c) => <p key={c} data-stretch-row className="text-base text-foreground/60">{c}</p>)}
+              {clients.map((c) => <p key={c} className="text-base text-foreground/60">{c}</p>)}
             </div>
           </div>
 
@@ -254,7 +250,6 @@ export default function Bio() {
       <Reveal>
         <p className="border-t border-border px-6 pt-6 pb-8 text-sm text-muted">{t.copyright}</p>
       </Reveal>
-      </ListStretch>
     </div>
   );
 }
