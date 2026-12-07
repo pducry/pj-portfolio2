@@ -18,20 +18,19 @@ const imgDropdown: Img = {
   height: 780,
 };
 
-const imgsZul: readonly [Img, Img] = [
-  {
-    src: "/projects/estapar/estapar-zul-landing.webp",
-    alt: "Estapar website: Zul+ landing page with the app in hand and a strip of user reviews",
-    width: 1440,
-    height: 1880,
-  },
-  {
-    src: "/projects/estapar/estapar-app-section.webp",
-    alt: "Estapar website: Zul+ section with a driver hero and the app's feature cards",
-    width: 1440,
-    height: 2025,
-  },
-];
+const imgZulLanding: Img = {
+  src: "/projects/estapar/estapar-zul-landing.webp",
+  alt: "Estapar website: Zul+ landing page with the app in hand and a strip of user reviews",
+  width: 1440,
+  height: 1880,
+};
+
+const imgZulApp: Img = {
+  src: "/projects/estapar/estapar-app-section.webp",
+  alt: "Estapar website: Zul+ section with a driver hero and the app's feature cards",
+  width: 1440,
+  height: 2025,
+};
 
 const imgArticle: Img = {
   src: "/projects/estapar/estapar-article.webp",
@@ -47,7 +46,7 @@ const imgFooter: Img = {
   height: 3276,
 };
 
-function GalleryImage({ img, twoCol = false }: { img: Img; twoCol?: boolean }) {
+function GalleryImage({ img }: { img: Img }) {
   return (
     <div className="overflow-hidden w-full">
       <Image
@@ -56,21 +55,8 @@ function GalleryImage({ img, twoCol = false }: { img: Img; twoCol?: boolean }) {
         width={img.width}
         height={img.height}
         className="w-full h-auto"
-        sizes={twoCol ? "(max-width: 768px) 100vw, 50vw" : "100vw"}
+        sizes="70vw"
       />
-    </div>
-  );
-}
-
-/** Two page screens side by side on desktop, top aligned, stacked on mobile. */
-function TwoCol({ imgs }: { imgs: readonly [Img, Img] }) {
-  return (
-    <div className="case-media grid grid-cols-1 gap-8 md:grid-cols-2">
-      {imgs.map((img) => (
-        <Reveal key={img.src}>
-          <GalleryImage img={img} twoCol />
-        </Reveal>
-      ))}
     </div>
   );
 }
@@ -159,20 +145,28 @@ function EstaparContent() {
           </div>
         </Reveal>
 
-        {/* Visual update: Zul+ landing page and app section */}
+        {/* Visual update: Zul+ landing page, then the app section, one after the other */}
         <TextBlock paragraphs={[c.visual1, c.visual2]} />
 
-        <TwoCol imgs={imgsZul} />
+        <Reveal className="case-media">
+          <div>
+            <GalleryImage img={imgZulLanding} />
+          </div>
+        </Reveal>
 
-        {/* Repositioning: content. Article on the left, right cell reserved for the next screen */}
+        <Reveal className="case-media">
+          <div>
+            <GalleryImage img={imgZulApp} />
+          </div>
+        </Reveal>
+
         <TextBlock paragraphs={[c.brand1, c.brand2]} />
 
-        <div className="case-media grid grid-cols-1 gap-8 md:grid-cols-2">
-          <Reveal>
-            <GalleryImage img={imgArticle} twoCol />
-          </Reveal>
-          <div />
-        </div>
+        <Reveal className="case-media">
+          <div>
+            <GalleryImage img={imgArticle} />
+          </div>
+        </Reveal>
 
         <Reveal className="case-media">
           <div>
