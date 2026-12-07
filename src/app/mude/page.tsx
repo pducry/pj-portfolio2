@@ -110,7 +110,7 @@ function MudeContent() {
         </div>
       </div>
 
-      <div className="mt-16 border-t border-border">
+      <div>
         <FullRow img={imgOnboarding} priority />
 
         <TextBlock paragraphs={[c.experience1]} />

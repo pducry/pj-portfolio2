@@ -90,7 +90,7 @@ export default function ArtasPage() {
       </div>
 
       {/* Video */}
-      <div className="px-6 py-6">
+      <div className="px-6 pb-6">
         <video
           src={asset("/videos/ARTAS.mp4")}
           autoPlay

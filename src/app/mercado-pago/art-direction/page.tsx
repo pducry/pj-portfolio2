@@ -73,7 +73,7 @@ function ArtDirectionContent() {
       </div>
 
       {/* Gallery: rhythm: full / 2col / 2col / full / 2col / 2col / full / full / text / video */}
-      <div className="mt-16 border-t border-border">
+      <div>
 
         {/* 7: full width hero */}
         <Reveal>

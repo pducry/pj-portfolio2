@@ -111,7 +111,7 @@ function UxSummitContent() {
 
       {/* Opener: highlight reel */}
       <Reveal>
-        <div className="mt-16 border-t border-b border-border">
+        <div className="border-b border-border">
           <video
             src={asset("/videos/uxevolve/close-all.mp4")}
             autoPlay
