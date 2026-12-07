@@ -163,7 +163,7 @@ function VisualDesignContent() {
             <div className="flex w-max animate-marquee">
               {[0, 1].map((dup) =>
                 imgsInvest.map((img) => (
-                  <div key={`${dup}-${img.src}`} className="h-[11.2rem] lg:h-[16.8rem] shrink-0 border-r border-border">
+                  <div key={`${dup}-${img.src}`} className="h-[12.88rem] lg:h-[19.32rem] shrink-0 border-r border-border">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={asset(img.src)}

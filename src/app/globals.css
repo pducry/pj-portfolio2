@@ -85,14 +85,22 @@ body::-webkit-scrollbar {
   animation: fade-in 0.4s ease-out both;
 }
 
-/* Internal case media: 30% smaller than full width, centered, with one gap between blocks. */
+/* Internal case media.
+   80.5% is 15% larger than the previous 70% frame.
+   9.75% is the side inset of that frame, and the same space above and below. */
 .case-media {
-  width: 70%;
+  width: 80.5%;
   margin-inline: auto;
+  margin-top: 9.75%;
 }
 
-.case-media + .case-media {
-  margin-top: 2rem;
+.case-media:not(:has(+ .case-media)) {
+  margin-bottom: 9.75%;
+}
+
+.case-split {
+  column-gap: 9.75cqw;
+  row-gap: 9.75cqw;
 }
 
 img.case-media,

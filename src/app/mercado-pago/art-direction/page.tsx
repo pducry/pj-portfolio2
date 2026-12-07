@@ -84,7 +84,7 @@ function ArtDirectionContent() {
 
         {/* 1+2: two columns */}
         <Reveal className="case-media">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="case-split grid grid-cols-1 lg:grid-cols-2">
             <div>
               <GalleryImage src="/projects/art-direction/ad_01.png" alt="Art Direction: NFC payment" fillCell />
             </div>
@@ -96,7 +96,7 @@ function ArtDirectionContent() {
 
         {/* 4+5: two columns */}
         <Reveal className="case-media">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="case-split grid grid-cols-1 lg:grid-cols-2">
             <div>
               <GalleryImage src="/projects/art-direction/ad_04.png" alt="Art Direction: Phone on towel" fillCell />
             </div>
@@ -108,7 +108,7 @@ function ArtDirectionContent() {
 
         {/* 6+15: paired campaign portraits */}
         <Reveal className="case-media">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="case-split grid grid-cols-1 lg:grid-cols-2">
             <div className="aspect-video lg:aspect-square">
               <GalleryImage src="/projects/art-direction/ad_06.png" alt="Art Direction: Delivery boxes" width={1672} height={941} fillCell />
             </div>
@@ -120,7 +120,7 @@ function ArtDirectionContent() {
 
         {/* 9+10: two columns */}
         <Reveal className="case-media">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="case-split grid grid-cols-1 lg:grid-cols-2">
             <div>
               <GalleryImage src="/projects/art-direction/ad_09.jpg" alt="Art Direction: Card pulled from a handbag" width={1384} height={1032} fillCell />
             </div>
@@ -132,7 +132,7 @@ function ArtDirectionContent() {
 
         {/* 11+12: two columns */}
         <Reveal className="case-media">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="case-split grid grid-cols-1 lg:grid-cols-2">
             <div>
               <GalleryImage src="/projects/art-direction/ad_11.jpg" alt="Art Direction: Laptop at the airport window" width={1372} height={959} fillCell />
             </div>

@@ -126,7 +126,7 @@ function GalleryImage({ img, priority = false }: { img: Img; priority?: boolean 
 /** Two images side by side on desktop, stacked on mobile. Pair images of the same aspect ratio. */
 function TwoCol({ imgs }: { imgs: readonly [Img, Img] }) {
   return (
-    <div className="case-media grid grid-cols-1 gap-8 md:grid-cols-2">
+    <div className="case-media case-split grid grid-cols-1 md:grid-cols-2">
       {imgs.map((img) => (
         <Reveal key={img.src}>
           <GalleryImage img={img} />

@@ -50,7 +50,7 @@ function FullRow({ img, priority = false }: { img: Img; priority?: boolean }) {
 function PairRow({ left, right }: { left: Img; right: Img }) {
   return (
     <Reveal className="case-media">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+      <div className="case-split grid grid-cols-1 lg:grid-cols-2">
         <GalleryImage img={left} fillCell />
         <GalleryImage img={right} fillCell />
       </div>
