@@ -138,7 +138,7 @@ function TwoCol({ imgs }: { imgs: readonly [Img, Img] }) {
 
 function TextBlock({ paragraphs }: { paragraphs: readonly string[] }) {
   return (
-    <div className="px-[var(--inset)] border-b border-border py-16">
+    <div className="px-[var(--inset)] py-16">
       <div className="max-w-xl space-y-6">
         {paragraphs.map((p) => (
           <p key={p} className="text-base leading-snug text-foreground/70">
@@ -175,7 +175,7 @@ function DescomplicaContent() {
         <span className="text-sm text-muted whitespace-nowrap">{t.roles["Design Manager"]}</span>
       </div>
 
-      <div className="px-[var(--inset)] border-t border-b border-border py-16">
+      <div className="px-[var(--inset)] py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{c.desc1}</p>
           <p className="text-base leading-snug text-foreground/70">{c.desc2}</p>

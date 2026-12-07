@@ -47,7 +47,7 @@ export default function ArtasPage() {
       </div>
 
       {/* Stack */}
-      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-center gap-2">
+      <div className="px-[var(--inset)] py-4 flex flex-wrap items-center gap-2">
         {stack.map((tag) => (
           <span key={tag} className="rounded-full border border-border px-3 py-1 text-xs text-muted">
             {tag}
@@ -59,7 +59,7 @@ export default function ArtasPage() {
       </div>
 
       {/* Description */}
-      <div className="px-[var(--inset)] border-t border-b border-border py-16">
+      <div className="px-[var(--inset)] py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">
             {t.pages.artas.desc1}
@@ -74,14 +74,14 @@ export default function ArtasPage() {
       </div>
 
       {/* Links */}
-      <div className="border-b border-border">
+      <div>
         {links.map(({ label, href }) => (
           <a
             key={label}
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between px-[var(--inset)] py-5 border-b border-border last:border-b-0 transition-colors hover:bg-foreground hover:text-background"
+            className="group flex items-center justify-between px-[var(--inset)] py-5 transition-colors hover:bg-foreground hover:text-background"
           >
             <span className="text-sm text-foreground group-hover:text-background transition-colors">{label}</span>
             <span className="text-sm text-muted group-hover:text-background transition-colors">↗</span>

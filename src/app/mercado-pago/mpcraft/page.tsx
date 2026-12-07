@@ -29,7 +29,7 @@ function MPCraftContent() {
       </div>
 
       {/* Title + meta */}
-      <div className="px-[var(--inset)] border-t border-b border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
+      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
         <span className="text-base text-foreground whitespace-nowrap">MPCraft</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.categories["Leadership"]}</span>
         <span className="text-sm text-muted whitespace-nowrap">2025–</span>
@@ -49,7 +49,7 @@ function MPCraftContent() {
       </div>
 
       {/* Intro */}
-      <div className="px-[var(--inset)] border-t border-b border-border py-16">
+      <div className="px-[var(--inset)] py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{mp.intro1}</p>
           <p className="text-base leading-snug text-foreground/70">{mp.intro2}</p>
@@ -59,10 +59,10 @@ function MPCraftContent() {
       {/* Leadership Pillars */}
       <Reveal>
         <div className="mt-16">
-          <div className="px-[var(--inset)] py-3 border-t border-b border-border">
+          <div className="px-[var(--inset)] py-3">
             <span className="text-sm text-foreground/30">{mp.pillarsLabel}</span>
           </div>
-          <div className="divide-y divide-border">
+          <div>
             {mp.pillars.map((pillar, i) => (
               <div key={i} className="px-[var(--inset)] py-10 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-4 lg:gap-12">
                 <p className="text-base text-foreground">{pillar.label}</p>
@@ -76,10 +76,10 @@ function MPCraftContent() {
       {/* Initiatives */}
       <Reveal>
         <div className="mt-16">
-          <div className="px-[var(--inset)] py-3 border-t border-b border-border">
+          <div className="px-[var(--inset)] py-3">
             <span className="text-sm text-foreground/30">{mp.initiativesLabel}</span>
           </div>
-          <div className="divide-y divide-border">
+          <div>
             {mp.initiatives.map((item, i) => (
               <div key={i} className="px-[var(--inset)] py-10 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-4 lg:gap-12">
                 <p className="text-base text-foreground">{item.label}</p>
@@ -93,10 +93,10 @@ function MPCraftContent() {
       {/* Rituals */}
       <Reveal>
         <div className="mt-16">
-          <div className="px-[var(--inset)] py-3 border-t border-b border-border">
+          <div className="px-[var(--inset)] py-3">
             <span className="text-sm text-foreground/30">{mp.ritualsLabel}</span>
           </div>
-          <div className="divide-y divide-border">
+          <div>
             {mp.rituals.map((ritual, i) => (
               <div key={i} className="px-[var(--inset)] py-10 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-4 lg:gap-12">
                 <div>
@@ -113,13 +113,13 @@ function MPCraftContent() {
       {/* Agentic Leadership */}
       <Reveal>
         <div className="mt-16">
-          <div className="px-[var(--inset)] py-3 border-t border-b border-border">
+          <div className="px-[var(--inset)] py-3">
             <span className="text-sm text-foreground/30">{mp.agenticLabel}</span>
           </div>
-          <div className="px-[var(--inset)] py-16 border-b border-border max-w-xl">
+          <div className="px-[var(--inset)] py-16 max-w-xl">
             <p className="text-sm text-muted leading-snug">{mp.agenticIntro}</p>
           </div>
-          <div className="divide-y divide-border">
+          <div>
             {mp.agentic.map((item, i) => (
               <div key={i} className="px-[var(--inset)] py-10 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-4 lg:gap-12">
                 <p className="text-base text-foreground">{item.label}</p>
