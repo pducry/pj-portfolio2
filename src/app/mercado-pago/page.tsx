@@ -85,7 +85,7 @@ function MercadoPagoContent() {
       </div>
 
       {/* Projects list */}
-      <div className="border-t border-border mt-16">
+      <div>
         <Reveal>
           <div className="px-6 py-3 border-b border-border">
             <span className="text-sm text-foreground/30">{t.common.projects}</span>
