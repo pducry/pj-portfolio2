@@ -5,7 +5,6 @@ import Image from "next/image";
 import { SiteHeader } from "@/components/site-header";
 import { Reveal } from "@/components/reveal";
 import { WorksFooter } from "@/components/works-footer";
-import { SitePass } from "@/components/site-pass";
 import { asset } from "@/lib/asset";
 import { useLang } from "@/components/language-provider";
 import { translations } from "@/lib/translations";
@@ -46,13 +45,6 @@ const imgMonitor: Img = {
   alt: "Estapar website on a desktop display: Tag Zul+ hero with a driver beside a car",
   width: 1024,
   height: 576,
-};
-
-const imgPage: Img = {
-  src: "/projects/estapar/estapar-full-page.webp",
-  alt: "Estapar website, the full page passing through the frame",
-  width: 144,
-  height: 1024,
 };
 
 const imgFooter: Img = {
@@ -164,13 +156,6 @@ function EstaparContent() {
             <GalleryImage img={imgMonitor} />
           </div>
         </Reveal>
-
-        <SitePass
-          src={asset(imgPage.src)}
-          alt={imgPage.alt}
-          width={imgPage.width}
-          height={imgPage.height}
-        />
 
         <Reveal>
           <div className="border-b border-border">
