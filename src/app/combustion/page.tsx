@@ -98,7 +98,7 @@ export default function CombustionPage() {
         </div>
 
         {/* Images */}
-        <div className="px-4 py-10 sm:px-8 lg:px-12 space-y-5">
+        <div className="px-4 pb-10 sm:px-8 lg:px-12 space-y-5">
           {media.map((item, i) => (
             <RevealMedia key={i} item={item} />
           ))}

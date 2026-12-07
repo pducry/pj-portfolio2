@@ -189,7 +189,7 @@ function DescomplicaContent() {
         </div>
       </div>
 
-      <div className="mt-16 border-t border-border">
+      <div>
         <Reveal>
           <div className="border-b border-border">
             <GalleryImage img={imgHero} priority />
