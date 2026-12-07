@@ -91,7 +91,7 @@ function VideoClip({
         playsInline
         className="mx-auto block h-auto w-[80.5%] bg-foreground/5"
       />
-      <div className="space-y-1 border-t border-border pt-3">
+      <div className="space-y-1 pt-3">
         <div className="flex items-baseline justify-between gap-2">
           <p className="text-sm text-foreground">{label}</p>
           <span className="text-xs text-muted tabular-nums shrink-0">{duration}</span>
@@ -130,7 +130,7 @@ function MotionFoundationsContent() {
       </div>
 
       {/* Intro */}
-      <div className="px-[var(--inset)] border-t border-b border-border py-16">
+      <div className="px-[var(--inset)] py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{mp.intro1}</p>
           <p className="text-base leading-snug text-foreground/70">{mp.intro2}</p>
@@ -147,7 +147,7 @@ function MotionFoundationsContent() {
       {/* Foundations */}
       <Reveal>
         <div className="mt-16">
-          <div className="px-[var(--inset)] py-3 border-t border-b border-border">
+          <div className="px-[var(--inset)] py-3">
             <span className="text-sm text-foreground/30">{t.common.foundations}</span>
           </div>
           <div className="px-[var(--inset)] pt-10 pb-16 grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8 max-w-4xl">
@@ -168,7 +168,7 @@ function MotionFoundationsContent() {
           <Reveal key={p.id}>
             <div className="mt-8">
               {/* Principle header */}
-              <div className="px-[var(--inset)] py-10 border-t border-b border-border">
+              <div className="px-[var(--inset)] py-10">
                 <div className="max-w-2xl space-y-4">
                   <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
                     <h2 className="text-base text-foreground">{tp.label}</h2>

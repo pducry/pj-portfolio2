@@ -63,7 +63,7 @@ function GalleryImage({ img }: { img: Img }) {
 
 function TextBlock({ label, paragraphs }: { label?: string; paragraphs: readonly string[] }) {
   return (
-    <div className="px-[var(--inset)] border-b border-border py-16">
+    <div className="px-[var(--inset)] py-16">
       {label && <span className="text-sm text-muted">{label}</span>}
       <div className={label ? "mt-6 max-w-xl space-y-6" : "max-w-xl space-y-6"}>
         {paragraphs.map((p) => (
@@ -101,7 +101,7 @@ function EstaparContent() {
         <span className="text-sm text-muted whitespace-nowrap">{t.roles["Head of Design"]}</span>
       </div>
 
-      <div className="px-[var(--inset)] border-t border-b border-border py-16">
+      <div className="px-[var(--inset)] py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{c.desc1}</p>
           <p className="text-base leading-snug text-foreground/70">{c.desc2}</p>
@@ -110,7 +110,7 @@ function EstaparContent() {
       </div>
 
       {/* Live project link */}
-      <div className="border-b border-border">
+      <div>
         <a
           href="https://www.estapar.com.br"
           target="_blank"

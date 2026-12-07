@@ -70,7 +70,7 @@ function VisualDesignContent() {
         <span className="text-sm text-muted whitespace-nowrap">{t.roles["Design Manager"]}</span>
       </div>
 
-      <div className="px-[var(--inset)] border-t border-b border-border py-16">
+      <div className="px-[var(--inset)] py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{vd.intro1}</p>
           <p className="text-base leading-snug text-foreground/70">{vd.intro2}</p>
@@ -78,7 +78,7 @@ function VisualDesignContent() {
       </div>
 
       {/* Links */}
-      <div className="border-b border-border">
+      <div>
         <a
           href="https://www.mercadopago.com.br/conta"
           target="_blank"
