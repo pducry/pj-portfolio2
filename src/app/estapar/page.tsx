@@ -65,17 +65,10 @@ function GalleryImage({ img, twoCol = false }: { img: Img; twoCol?: boolean }) {
 /** Two page screens side by side on desktop, top aligned, stacked on mobile. */
 function TwoCol({ imgs }: { imgs: readonly [Img, Img] }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 border-b border-border">
-      {imgs.map((img, i) => (
+    <div className="case-media grid grid-cols-1 gap-8 md:grid-cols-2">
+      {imgs.map((img) => (
         <Reveal key={img.src}>
-          <div
-            className={[
-              "border-border",
-              i === 0 ? "border-b md:border-b-0 md:border-r" : "",
-            ].join(" ")}
-          >
-            <GalleryImage img={img} twoCol />
-          </div>
+          <GalleryImage img={img} twoCol />
         </Reveal>
       ))}
     </div>
@@ -144,8 +137,8 @@ function EstaparContent() {
       </div>
 
       <div>
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <video
               src={asset("/projects/estapar/estapar-website.mp4")}
               autoPlay
@@ -160,8 +153,8 @@ function EstaparContent() {
         {/* Navigation: the Solutions menu that organizes the service portfolio */}
         <TextBlock paragraphs={[c.nav1, c.nav2]} />
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage img={imgDropdown} />
           </div>
         </Reveal>
@@ -174,17 +167,15 @@ function EstaparContent() {
         {/* Repositioning: content. Article on the left, right cell reserved for the next screen */}
         <TextBlock paragraphs={[c.brand1, c.brand2]} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 border-b border-border">
+        <div className="case-media grid grid-cols-1 gap-8 md:grid-cols-2">
           <Reveal>
-            <div className="md:border-r border-border">
-              <GalleryImage img={imgArticle} twoCol />
-            </div>
+            <GalleryImage img={imgArticle} twoCol />
           </Reveal>
           <div />
         </div>
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage img={imgFooter} />
           </div>
         </Reveal>

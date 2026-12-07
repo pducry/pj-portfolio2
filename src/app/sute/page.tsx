@@ -59,14 +59,14 @@ export default function SutePage() {
       </div>
 
       {/* Images */}
-      <div className="px-6 pb-6 space-y-6">
+      <div className="pb-6">
         {images.map((img) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             key={img.src}
             src={asset(img.src)}
             alt={img.alt}
-            className="w-full h-auto"
+            className="case-media h-auto"
           />
         ))}
       </div>

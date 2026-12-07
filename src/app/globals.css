@@ -85,6 +85,21 @@ body::-webkit-scrollbar {
   animation: fade-in 0.4s ease-out both;
 }
 
+/* Internal case media: 30% smaller than full width, centered, with one gap between blocks. */
+.case-media {
+  width: 70%;
+  margin-inline: auto;
+}
+
+.case-media + .case-media {
+  margin-top: 2rem;
+}
+
+img.case-media,
+video.case-media {
+  display: block;
+}
+
 @keyframes scroll-hint {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(0.2em); }

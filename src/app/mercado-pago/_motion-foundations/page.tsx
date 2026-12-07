@@ -89,7 +89,7 @@ function VideoClip({
         muted
         loop
         playsInline
-        className="w-full h-auto bg-foreground/5"
+        className="mx-auto block h-auto w-[70%] bg-foreground/5"
       />
       <div className="space-y-1 border-t border-border pt-3">
         <div className="flex items-baseline justify-between gap-2">
@@ -138,8 +138,8 @@ function MotionFoundationsContent() {
       </div>
 
       {/* Hero video */}
-      <Reveal>
-        <div className="border-b border-border">
+      <Reveal className="case-media">
+        <div>
           <HeroVideo src={asset("/videos/mp/motion-principles-hero.mp4")} />
         </div>
       </Reveal>

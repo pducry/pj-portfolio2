@@ -72,8 +72,8 @@ function GalleryBlock({
   return (
     <>
       {images.map((img, i) => (
-        <Reveal key={img.src}>
-          <div className="border-b border-border">
+        <Reveal className="case-media" key={img.src}>
+          <div>
             <GalleryImage
               src={img.src}
               alt={`Caju: app redesign ${i + 1}`}
@@ -121,8 +121,8 @@ function CajuContent() {
       </div>
 
       <div>
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <video
               src={asset("/projects/caju/caju-bento.mp4")}
               autoPlay

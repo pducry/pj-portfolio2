@@ -41,24 +41,18 @@ function GalleryImage({ img, priority = false, fillCell = false }: { img: Img; p
 
 function FullRow({ img, priority = false }: { img: Img; priority?: boolean }) {
   return (
-    <Reveal>
-      <div className="border-b border-border">
-        <GalleryImage img={img} priority={priority} />
-      </div>
+    <Reveal className="case-media">
+      <GalleryImage img={img} priority={priority} />
     </Reveal>
   );
 }
 
 function PairRow({ left, right }: { left: Img; right: Img }) {
   return (
-    <Reveal>
-      <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-border">
-        <div className="border-b lg:border-b-0 lg:border-r border-border">
-          <GalleryImage img={left} fillCell />
-        </div>
-        <div>
-          <GalleryImage img={right} fillCell />
-        </div>
+    <Reveal className="case-media">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <GalleryImage img={left} fillCell />
+        <GalleryImage img={right} fillCell />
       </div>
     </Reveal>
   );
@@ -115,7 +109,7 @@ function MudeContent() {
 
         <TextBlock paragraphs={[c.experience1]} />
         <FullRow img={imgJourney} />
-        <div className="border-b border-border">
+        <div className="case-media">
           <video
             aria-label={c.onboardingVideo}
             className="block h-auto w-full bg-[#131313]"
