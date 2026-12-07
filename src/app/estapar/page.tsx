@@ -40,13 +40,6 @@ const imgArticle: Img = {
   height: 6441,
 };
 
-const imgMonitor: Img = {
-  src: "/projects/estapar/estapar-monitor.webp",
-  alt: "Estapar website on a desktop display: Tag Zul+ hero with a driver beside a car",
-  width: 1024,
-  height: 576,
-};
-
 const imgFooter: Img = {
   src: "/projects/estapar/estapar-footer.webp",
   alt: "Estapar website: Zul+ closing screen with the app on a phone, and the site footer",
@@ -151,12 +144,6 @@ function EstaparContent() {
       </div>
 
       <div>
-        <Reveal>
-          <div className="border-b border-border">
-            <GalleryImage img={imgMonitor} />
-          </div>
-        </Reveal>
-
         <Reveal>
           <div className="border-b border-border">
             <video
