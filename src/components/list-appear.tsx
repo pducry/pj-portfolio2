@@ -81,6 +81,67 @@ export function ListAppear({ children }: { children: ReactNode }) {
       });
     };
 
+    // The full string stays in the layout, so a row's baseline and height never
+    // change while it types. Only the paint is clipped. The caret is positioned
+    // on the list root, outside the clipped text, so it cannot stretch a cell.
+    // Clip an inner box. Clipping the line itself empties its intersection
+    // rectangle, so the row never counts as on screen and never starts.
+    const clipHost = (node: TextNode): HTMLElement | null => {
+      const parent = node.parentElement;
+      if (!parent) return null;
+      if (!parent.hasAttribute("data-list-line")) return parent;
+      const host = document.createElement("span");
+      host.className = "list-clip";
+      parent.insertBefore(host, node);
+      host.appendChild(node);
+      return host;
+    };
+
+    const clipNode = (node: TextNode, count: number) => {
+      const host = clipHost(node);
+      if (!host) return;
+      const full = node._full || "";
+      if (node.data !== full) node.data = full;
+      if (count >= full.length) {
+        if (host.style.clipPath) host.style.clipPath = "";
+        return;
+      }
+      if (count <= 0 || !full) {
+        host.style.clipPath = "inset(0 100% 0 0)";
+        return;
+      }
+      if (host.style.clipPath) host.style.clipPath = "";
+      const range = document.createRange();
+      range.setStart(node, 0);
+      range.setEnd(node, count);
+      const revealedRight = range.getBoundingClientRect().right;
+      const inset = Math.max(0, host.getBoundingClientRect().right - revealedRight);
+      host.style.clipPath = `inset(0 ${inset}px 0 0)`;
+    };
+
+    const placeCaret = (line: Line, node: TextNode, count: number) => {
+      const full = node._full || "";
+      if (count <= 0 || count > full.length) return;
+      const range = document.createRange();
+      range.setStart(node, count - 1);
+      range.setEnd(node, count);
+      const rect = range.getBoundingClientRect();
+      const base = root.getBoundingClientRect();
+      let mark = line._caret;
+      if (!mark) {
+        mark = document.createElement("span");
+        mark.className = "list-caret";
+        mark.setAttribute("aria-hidden", "true");
+        mark.style.cssText =
+          "position:absolute;width:.72em;pointer-events:none;background:var(--foreground);box-shadow:0 0 0 2px var(--background);z-index:2";
+        line._caret = mark;
+        root.appendChild(mark);
+      }
+      mark.style.left = `${rect.right - base.left + 4}px`;
+      mark.style.top = `${rect.top - base.top}px`;
+      mark.style.height = `${rect.height}px`;
+    };
+
     const show = (line: Line, p: number, caret: boolean) => {
       if (line._phase === "done") p = 1;
       else if (line._p != null && p < line._p) p = line._p;
@@ -93,30 +154,31 @@ export function ListAppear({ children }: { children: ReactNode }) {
       line._p = p;
       let keep = Math.round(total * p);
       let last: TextNode | null = null;
+      let lastCount = 0;
       for (const node of nodes) {
         const full = node._full || "";
         const count = Math.min(full.length, Math.max(0, keep));
         keep -= count;
-        const next = full.slice(0, count);
-        if (node.data !== next) node.data = next;
-        if (count > 0) last = node;
-      }
-      let mark = line._caret;
-      if (caret && last) {
-        if (!mark) {
-          mark = document.createElement("span");
-          mark.className = "list-caret";
-          mark.setAttribute("aria-hidden", "true");
-          mark.style.cssText =
-            "display:inline-block;width:.72em;height:1.25em;margin-left:4px;vertical-align:-.24em;background:var(--foreground);box-shadow:0 0 0 2px var(--background)";
-          line._caret = mark;
+        clipNode(node, count);
+        if (count > 0) {
+          last = node;
+          lastCount = count;
         }
-        if (mark.previousSibling !== last) last.after(mark);
-      } else if (mark) {
-        mark.remove();
+      }
+      if (p >= 1) clearClip(line);
+      if (caret && last && p < 1) placeCaret(line, last, lastCount);
+      else if (line._caret) {
+        line._caret.remove();
         line._caret = null;
       }
-      paint(line, Boolean(caret && last));
+      paint(line, Boolean(caret && last && p < 1));
+    };
+
+    const clearClip = (line: Line) => {
+      if (line.style.clipPath) line.style.clipPath = "";
+      line.querySelectorAll<HTMLElement>("*").forEach((el) => {
+        if (el.style.clipPath) el.style.clipPath = "";
+      });
     };
 
     const restore = (line: Line) => {
@@ -124,6 +186,13 @@ export function ListAppear({ children }: { children: ReactNode }) {
       line._caret = null;
       paint(line, false);
       line.style.minHeight = "";
+      clearClip(line);
+      line.querySelectorAll("span.list-clip").forEach((host) => {
+        const parent = host.parentElement;
+        if (!parent) return;
+        while (host.firstChild) parent.insertBefore(host.firstChild, host);
+        host.remove();
+      });
       (line._nodes || []).forEach((node) => {
         if (node.isConnected && node._full != null) node.data = node._full;
       });
@@ -131,10 +200,7 @@ export function ListAppear({ children }: { children: ReactNode }) {
 
     if (reduced) return;
 
-    const lockHeight = (line: Line) => {
-      const height = line.getBoundingClientRect().height;
-      if (height) line.style.minHeight = `${height}px`;
-    };
+    if (getComputedStyle(root).position === "static") root.style.position = "relative";
 
     lines().forEach((line) => {
       capture(line);
@@ -144,7 +210,6 @@ export function ListAppear({ children }: { children: ReactNode }) {
         const label = (named.textContent || "").replace(/\s+/g, " ").trim();
         if (label) named.setAttribute("aria-label", label);
       }
-      lockHeight(line);
       line._phase = "wait";
       line._p = undefined;
       show(line, 0, false);
@@ -214,13 +279,11 @@ export function ListAppear({ children }: { children: ReactNode }) {
     lines().forEach((line) => observer.observe(line));
     const onResize = () => {
       lines().forEach((line) => {
+        clearClip(line);
         line._nodes = undefined;
         capture(line);
-        if (line._phase === "done") {
-          line.style.minHeight = "";
-          lockHeight(line);
-          show(line, 1, false);
-        } else if (line._phase === "wait") show(line, 0, false);
+        if (line._phase === "done") show(line, 1, false);
+        else if (line._phase === "wait") show(line, 0, false);
         else if (line._p != null) show(line, line._p, line._phase === "typing" && line._p > 0 && line._p < 1);
       });
     };
