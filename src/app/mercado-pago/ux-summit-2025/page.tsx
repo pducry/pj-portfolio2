@@ -62,7 +62,7 @@ function MediaCell({ m }: { m: Media }) {
 /** Two 16:9 cells side by side on desktop, stacked on mobile. */
 function TwoCol({ items }: { items: readonly [Media, Media] }) {
   return (
-    <div className="case-media grid grid-cols-1 gap-8 lg:grid-cols-2">
+    <div className="case-media case-split grid grid-cols-1 lg:grid-cols-2">
       {items.map((m) => (
         <Reveal key={m.src}>
           <MediaCell m={m} />
@@ -157,7 +157,7 @@ function UxSummitContent() {
             <div className="flex w-max animate-marquee">
               {[0, 1].map((dup) =>
                 [1, 2, 3, 4].map((i) => (
-                  <div key={`${dup}-${i}`} className="h-[11.2rem] lg:h-[16.8rem] shrink-0 border-r border-border">
+                  <div key={`${dup}-${i}`} className="h-[12.88rem] lg:h-[19.32rem] shrink-0 border-r border-border">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={asset(`/images/uxevolve/bg-${i}.jpg`)}
