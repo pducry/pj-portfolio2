@@ -43,10 +43,10 @@ export default function Playground() {
     <div className="animate-fade-in">
       <SiteHeader />
 
-      <div className="px-6">
+      <div className="px-[var(--inset)]">
         <div className="pt-6 pb-8">
           <div className="space-y-5 max-w-xl">
-            <p className="text-[30px] lg:text-[22px] leading-snug text-foreground/75">{t.playground.p1}</p>
+            <p className="text-[30px] lg:text-[18px] leading-snug text-foreground/75">{t.playground.p1}</p>
           </div>
         </div>
       </div>

@@ -47,7 +47,7 @@ function ArtDirectionContent() {
       <SiteHeader />
 
       {/* Back */}
-      <div className="px-6 pt-1 pb-4">
+      <div className="px-[var(--inset)] pt-1 pb-4">
         <Link
           href="/mercado-pago"
           className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors"
@@ -57,7 +57,7 @@ function ArtDirectionContent() {
       </div>
 
       {/* Title + meta */}
-      <div className="px-6 border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
+      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
         <span className="text-base text-foreground whitespace-nowrap">{t.projectNames["Art Direction"]}</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.categories["Creative"]}</span>
         <span className="text-sm text-muted whitespace-nowrap">2025–2026</span>
@@ -65,7 +65,7 @@ function ArtDirectionContent() {
       </div>
 
       {/* Intro */}
-      <div className="px-6 border-t border-b border-border py-16">
+      <div className="px-[var(--inset)] border-t border-b border-border py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{ad.intro1}</p>
           <p className="text-base leading-snug text-foreground/70">{ad.intro2}</p>
@@ -162,7 +162,7 @@ function ArtDirectionContent() {
         </Reveal>
 
         {/* Image generator: rationale, sits right above the Media Platform video */}
-        <div className="px-6 border-b border-border py-16">
+        <div className="px-[var(--inset)] border-b border-border py-16">
           <span className="text-sm text-muted">{ad.toolLabel}</span>
           <div className="mt-6 max-w-xl space-y-6">
             <p className="text-base leading-snug text-foreground/70">{ad.tool1}</p>
@@ -189,7 +189,7 @@ function ArtDirectionContent() {
 
       <WorksFooter current="Mercado Pago" />
 
-      <p className="px-6 pb-8 text-sm text-muted">{t.copyright}</p>
+      <p className="px-[var(--inset)] pb-8 text-sm text-muted">{t.copyright}</p>
     </div>
   );
 }

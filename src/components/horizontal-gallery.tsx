@@ -193,7 +193,7 @@ export function HorizontalGallery({ columns = 3, gap = 12 }: HorizontalGalleryPr
   }, [selected, close, prev, next]);
 
   return (
-    <section className="px-6 pt-6 pb-16 lg:pt-16">
+    <section className="px-[var(--inset)] pt-6 pb-16 lg:pt-16">
       <LayoutGroup>
         <motion.div
           layout

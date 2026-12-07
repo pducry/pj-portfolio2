@@ -32,14 +32,14 @@ export default function ArtasPage() {
       <SiteHeader />
 
       {/* Back */}
-      <div className="px-6 pt-1 pb-4">
+      <div className="px-[var(--inset)] pt-1 pb-4">
         <Link href="/works" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors">
           {t.common.backToWorks}
         </Link>
       </div>
 
       {/* Title + meta */}
-      <div className="px-6 border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
+      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
         <span className="text-base text-foreground whitespace-nowrap">Artas</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.categories["Product Design"]}</span>
         <span className="text-sm text-muted whitespace-nowrap">2026</span>
@@ -47,7 +47,7 @@ export default function ArtasPage() {
       </div>
 
       {/* Stack */}
-      <div className="px-6 border-t border-border py-4 flex flex-wrap items-center gap-2">
+      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-center gap-2">
         {stack.map((tag) => (
           <span key={tag} className="rounded-full border border-border px-3 py-1 text-xs text-muted">
             {tag}
@@ -59,7 +59,7 @@ export default function ArtasPage() {
       </div>
 
       {/* Description */}
-      <div className="px-6 border-t border-b border-border py-16">
+      <div className="px-[var(--inset)] border-t border-b border-border py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">
             {t.pages.artas.desc1}
@@ -81,7 +81,7 @@ export default function ArtasPage() {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between px-6 py-5 border-b border-border last:border-b-0 transition-colors hover:bg-foreground hover:text-background"
+            className="group flex items-center justify-between px-[var(--inset)] py-5 border-b border-border last:border-b-0 transition-colors hover:bg-foreground hover:text-background"
           >
             <span className="text-sm text-foreground group-hover:text-background transition-colors">{label}</span>
             <span className="text-sm text-muted group-hover:text-background transition-colors">↗</span>
@@ -113,7 +113,7 @@ export default function ArtasPage() {
 
       <WorksFooter current="Artas" />
 
-      <p className="px-6 pb-8 text-sm text-muted">{t.copyright}</p>
+      <p className="px-[var(--inset)] pb-8 text-sm text-muted">{t.copyright}</p>
     </div>
   );
 }

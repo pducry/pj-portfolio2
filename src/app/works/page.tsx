@@ -56,7 +56,7 @@ const contactLinks = [
 
 function ModuleHeader({ label }: { label: string }) {
   return (
-    <div className="px-6 py-3 border-t border-b border-border">
+    <div className="px-[var(--inset)] py-3 border-t border-b border-border">
       <span className="text-sm text-foreground/30">{label}</span>
     </div>
   );
@@ -69,7 +69,7 @@ function ProjectRow({ project }: { project: Project }) {
   const role = t.roles[project.role as keyof typeof t.roles] ?? project.role;
   const linked = !!project.href;
   const cls = [
-    "group grid items-baseline gap-x-6 border-b border-border px-6 py-5 transition-colors",
+    "group grid items-baseline gap-x-6 border-b border-border px-[var(--inset)] py-5 transition-colors",
     "grid-cols-[48px_1fr_auto] lg:grid-cols-[64px_200px_180px_1fr_24px]",
     linked ? "hover:bg-foreground cursor-pointer" : "",
   ].join(" ");
@@ -118,10 +118,10 @@ export default function Bio() {
       <SiteHeader />
 
       {/* Intro */}
-      <div className="px-6 py-6">
+      <div className="px-[var(--inset)] py-6">
         <div className="max-w-xl space-y-6">
-          <p className="text-2xl lg:text-[22px] leading-snug text-foreground/75">{t.bio.p1}</p>
-          <p className="text-2xl lg:text-[22px] leading-tight text-foreground/75">
+          <p className="text-2xl lg:text-[18px] leading-snug text-foreground/75">{t.bio.p1}</p>
+          <p className="text-2xl lg:text-[18px] leading-tight text-foreground/75">
             {t.bio.p4a}{" "}
             <a
               href="https://ffforma.design/"
@@ -135,7 +135,7 @@ export default function Bio() {
           </p>
           <a
             href="mailto:pducry@gmail.com"
-            className="inline-flex items-center gap-2 text-2xl lg:text-[22px] text-foreground hover:opacity-60 transition-opacity"
+            className="inline-flex items-center gap-2 text-2xl lg:text-[18px] text-foreground hover:opacity-60 transition-opacity"
           >
             {t.bio.cta} →
           </a>
@@ -146,7 +146,7 @@ export default function Bio() {
       {/* Works. Hero gap is 194px, and 226px from the desktop breakpoint. */}
       <div id="projects" className="mt-[194px] border-t border-border lg:mt-[226px]">
         <Reveal>
-          <div className="px-6 py-3 border-b border-border">
+          <div className="px-[var(--inset)] py-3 border-b border-border">
             <span className="text-sm text-foreground/30">{t.common.worksSection}</span>
           </div>
         </Reveal>
@@ -160,7 +160,7 @@ export default function Bio() {
         </Reveal>
         {experience.map((entry) => (
           <div key={entry.company} data-list-line>
-            <div className="grid items-baseline gap-x-6 border-b border-border px-6 py-6 grid-cols-[80px_1fr] lg:grid-cols-[120px_180px_1fr]">
+            <div className="grid items-baseline gap-x-6 border-b border-border px-[var(--inset)] py-6 grid-cols-[80px_1fr] lg:grid-cols-[120px_180px_1fr]">
               <span className="text-sm text-muted tabular-nums whitespace-nowrap">{entry.years}</span>
               <span className="hidden lg:block text-sm text-muted whitespace-nowrap">{t.roles[entry.role as keyof typeof t.roles]}</span>
               <div>
@@ -176,7 +176,7 @@ export default function Bio() {
       <div className="mt-16 lg:mt-20">
         {/* Desktop header */}
         <Reveal>
-          <div className="hidden lg:grid grid-cols-4 gap-16 px-6 py-3 border-t border-b border-border">
+          <div className="hidden lg:grid grid-cols-4 gap-16 px-[var(--inset)] py-3 border-t border-b border-border">
             <span className="text-sm text-foreground/30">{t.footer.skills}</span>
             <span className="text-sm text-foreground/30">{t.footer.recognition}</span>
             <span className="text-sm text-foreground/30">{t.footer.clients}</span>
@@ -184,43 +184,43 @@ export default function Bio() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-0 lg:grid-cols-4 lg:gap-16 lg:mt-3 lg:px-6">
+        <div className="grid grid-cols-1 gap-0 lg:grid-cols-4 lg:gap-16 lg:mt-3 lg:px-[var(--inset)]">
           {/* Skills */}
           <div>
-            <div className="lg:hidden px-6 py-3 border-t border-b border-border">
+            <div className="lg:hidden px-[var(--inset)] py-3 border-t border-b border-border">
               <span className="text-sm text-foreground/30">{t.footer.skills}</span>
             </div>
-            <div className="px-6 lg:px-0 py-6 lg:py-0 space-y-3 lg:space-y-4">
+            <div className="px-[var(--inset)] lg:px-0 py-6 lg:py-0 space-y-3 lg:space-y-4">
               {t.skills.map((s) => <p key={s} data-list-line className="text-base text-foreground/60">{s}</p>)}
             </div>
           </div>
 
           {/* Recognition */}
           <div>
-            <div className="lg:hidden px-6 py-3 border-t border-b border-border">
+            <div className="lg:hidden px-[var(--inset)] py-3 border-t border-b border-border">
               <span className="text-sm text-foreground/30">{t.footer.recognition}</span>
             </div>
-            <div className="px-6 lg:px-0 py-6 lg:py-0 space-y-3 lg:space-y-4">
+            <div className="px-[var(--inset)] lg:px-0 py-6 lg:py-0 space-y-3 lg:space-y-4">
               {recognition.map((r) => <p key={r} data-list-line className="text-base text-foreground/60">{r}</p>)}
             </div>
           </div>
 
           {/* Clients */}
           <div>
-            <div className="lg:hidden px-6 py-3 border-t border-b border-border">
+            <div className="lg:hidden px-[var(--inset)] py-3 border-t border-b border-border">
               <span className="text-sm text-foreground/30">{t.footer.clients}</span>
             </div>
-            <div className="px-6 lg:px-0 py-6 lg:py-0 space-y-3 lg:space-y-4">
+            <div className="px-[var(--inset)] lg:px-0 py-6 lg:py-0 space-y-3 lg:space-y-4">
               {clients.map((c) => <p key={c} data-list-line className="text-base text-foreground/60">{c}</p>)}
             </div>
           </div>
 
           {/* Contact */}
           <Reveal delay={0.18}>
-            <div className="lg:hidden px-6 py-3 border-t border-b border-border">
+            <div className="lg:hidden px-[var(--inset)] py-3 border-t border-b border-border">
               <span className="text-sm text-foreground/30">{t.footer.contact}</span>
             </div>
-            <div className="px-6 lg:px-0 py-6 lg:py-0 space-y-3 lg:space-y-4">
+            <div className="px-[var(--inset)] lg:px-0 py-6 lg:py-0 space-y-3 lg:space-y-4">
               {contactLinks.map(({ label, href }) => (
                 <a
                   key={label}
@@ -252,7 +252,7 @@ export default function Bio() {
       </Reveal>
 
       <Reveal>
-        <p className="border-t border-border px-6 pt-6 pb-8 text-sm text-muted">{t.copyright}</p>
+        <p className="border-t border-border px-[var(--inset)] pt-6 pb-8 text-sm text-muted">{t.copyright}</p>
       </Reveal>
       </ListAppear>
     </div>

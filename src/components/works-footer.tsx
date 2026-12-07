@@ -14,7 +14,7 @@ export function WorksFooter({ current }: { current: string }) {
 
   return (
     <div className="mt-16 border-t border-border">
-      <div className="px-6 py-3 border-b border-border">
+      <div className="px-[var(--inset)] py-3 border-b border-border">
         <span className="text-sm text-foreground/30">{t.common.worksSection}</span>
       </div>
 
@@ -24,7 +24,7 @@ export function WorksFooter({ current }: { current: string }) {
         const row = (
           <div
             className={[
-              "group grid items-baseline gap-x-6 border-b border-border px-6 py-5 transition-colors",
+              "group grid items-baseline gap-x-6 border-b border-border px-[var(--inset)] py-5 transition-colors",
               "grid-cols-[48px_1fr_auto] lg:grid-cols-[64px_200px_180px_1fr_24px]",
               isLinked ? "hover:bg-foreground cursor-pointer" : "",
             ].join(" ")}
