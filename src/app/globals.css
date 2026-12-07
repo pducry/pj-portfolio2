@@ -41,6 +41,10 @@ a {
   text-decoration: none;
 }
 
+img {
+  border-radius: 14px;
+}
+
 @media (min-width: 1024px) {
   html {
     font-size: 18px;

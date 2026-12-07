@@ -33,7 +33,7 @@ export function RevealMedia({ item }: { item: MediaItem }) {
         transform: visible ? "translateY(0)" : "translateY(28px)",
       }}
     >
-      <div className="overflow-hidden rounded-lg">
+      <div className="overflow-hidden rounded-[14px]">
         <div style={{
           transition: "transform 0.75s cubic-bezier(0.22,1,0.36,1)",
           transform: visible ? "scale(1)" : "scale(1.03)",
