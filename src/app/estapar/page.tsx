@@ -40,6 +40,13 @@ const imgArticle: Img = {
   height: 6441,
 };
 
+const imgFooter: Img = {
+  src: "/projects/estapar/estapar-footer.webp",
+  alt: "Estapar website: Zul+ closing screen with the app on a phone, and the site footer",
+  width: 2864,
+  height: 3276,
+};
+
 function GalleryImage({ img, twoCol = false }: { img: Img; twoCol?: boolean }) {
   return (
     <div className="overflow-hidden w-full">
@@ -175,6 +182,12 @@ function EstaparContent() {
           </Reveal>
           <div />
         </div>
+
+        <Reveal>
+          <div className="border-b border-border">
+            <GalleryImage img={imgFooter} />
+          </div>
+        </Reveal>
       </div>
 
       <WorksFooter current="Estapar" />
