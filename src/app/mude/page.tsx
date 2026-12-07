@@ -60,7 +60,7 @@ function PairRow({ left, right }: { left: Img; right: Img }) {
 
 function TextBlock({ paragraphs }: { paragraphs: readonly string[] }) {
   return (
-    <div className="px-6 border-b border-border py-16">
+    <div className="px-[var(--inset)] border-b border-border py-16">
       <div className="max-w-xl space-y-6">
         {paragraphs.map((p) => (
           <p key={p} className="text-base leading-snug text-foreground/70">
@@ -81,7 +81,7 @@ function MudeContent() {
     <div className="animate-fade-in">
       <SiteHeader />
 
-      <div className="px-6 pt-1 pb-4">
+      <div className="px-[var(--inset)] pt-1 pb-4">
         <Link
           href="/works"
           className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors"
@@ -90,14 +90,14 @@ function MudeContent() {
         </Link>
       </div>
 
-      <div className="px-6 border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
+      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
         <span className="text-base text-foreground whitespace-nowrap">Mude</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.categories["Product Design"]}</span>
         <span className="text-sm text-muted whitespace-nowrap">2024</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.roles["Head of Design"]}</span>
       </div>
 
-      <div className="px-6 border-t border-b border-border py-16">
+      <div className="px-[var(--inset)] border-t border-b border-border py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{c.desc1}</p>
           <p className="text-base leading-snug text-foreground/70">{c.desc2}</p>
@@ -136,7 +136,7 @@ function MudeContent() {
 
       <WorksFooter current="Mude" />
 
-      <p className="px-6 pb-8 text-sm text-muted">{t.copyright}</p>
+      <p className="px-[var(--inset)] pb-8 text-sm text-muted">{t.copyright}</p>
     </div>
   );
 }

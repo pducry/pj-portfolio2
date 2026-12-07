@@ -29,14 +29,14 @@ export default function SutePage() {
       <SiteHeader />
 
       {/* Back */}
-      <div className="px-6 pt-1 pb-4">
+      <div className="px-[var(--inset)] pt-1 pb-4">
         <Link href="/works" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors">
           {t.common.backToWorks}
         </Link>
       </div>
 
       {/* Title + meta */}
-      <div className="px-6 border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
+      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
         <span className="text-base text-foreground whitespace-nowrap">Sute</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.categories["Branding"]}</span>
         <span className="text-sm text-muted whitespace-nowrap">2025</span>
@@ -44,7 +44,7 @@ export default function SutePage() {
       </div>
 
       {/* Description */}
-      <div className="px-6 border-t border-b border-border py-16">
+      <div className="px-[var(--inset)] border-t border-b border-border py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">
             {t.pages.sute.desc1}
@@ -73,7 +73,7 @@ export default function SutePage() {
 
       <WorksFooter current="Sute" />
 
-      <p className="px-6 pb-8 text-sm text-muted">{t.copyright}</p>
+      <p className="px-[var(--inset)] pb-8 text-sm text-muted">{t.copyright}</p>
     </div>
   );
 }

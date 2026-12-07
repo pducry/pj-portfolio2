@@ -76,7 +76,7 @@ export default function CombustionPage() {
       <div className="lg:ml-[40%] pt-[57px]">
 
         {/* Mobile info */}
-        <div className="lg:hidden px-4 py-16 sm:px-8 space-y-6 border-b border-border/40">
+        <div className="lg:hidden px-[var(--inset)] py-16 space-y-6 border-b border-border/40">
           <h1 className="text-3xl font-semibold tracking-tight">Combustion</h1>
           <div className="flex flex-wrap gap-x-6 gap-y-3">
             <div>
@@ -98,7 +98,7 @@ export default function CombustionPage() {
         </div>
 
         {/* Images */}
-        <div className="px-4 pb-10 sm:px-8 lg:px-12">
+        <div className="pb-10">
           {media.map((item, i) => (
             <RevealMedia key={i} item={item} />
           ))}
@@ -106,7 +106,7 @@ export default function CombustionPage() {
 
         <WorksFooter current="Combustion" />
 
-        <p className="px-6 pb-8 text-xs text-muted">{t.copyright}</p>
+        <p className="px-[var(--inset)] pb-8 text-xs text-muted">{t.copyright}</p>
 
       </div>
 

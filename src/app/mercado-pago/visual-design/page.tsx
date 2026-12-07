@@ -54,7 +54,7 @@ function VisualDesignContent() {
     <div className="animate-fade-in">
       <SiteHeader />
 
-      <div className="px-6 pt-1 pb-4">
+      <div className="px-[var(--inset)] pt-1 pb-4">
         <Link
           href="/mercado-pago"
           className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors"
@@ -63,14 +63,14 @@ function VisualDesignContent() {
         </Link>
       </div>
 
-      <div className="px-6 border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
+      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
         <span className="text-base text-foreground whitespace-nowrap">New UI Kit</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.categories["Creative"]}</span>
         <span className="text-sm text-muted whitespace-nowrap">2026</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.roles["Design Manager"]}</span>
       </div>
 
-      <div className="px-6 border-t border-b border-border py-16">
+      <div className="px-[var(--inset)] border-t border-b border-border py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{vd.intro1}</p>
           <p className="text-base leading-snug text-foreground/70">{vd.intro2}</p>
@@ -83,7 +83,7 @@ function VisualDesignContent() {
           href="https://www.mercadopago.com.br/conta"
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex items-center justify-between px-6 py-5 transition-colors hover:bg-foreground hover:text-background"
+          className="group flex items-center justify-between px-[var(--inset)] py-5 transition-colors hover:bg-foreground hover:text-background"
         >
           <span className="text-sm text-foreground group-hover:text-background transition-colors">{t.common.liveProject}</span>
           <span className="text-sm text-muted group-hover:text-background transition-colors">↗</span>
@@ -180,7 +180,7 @@ function VisualDesignContent() {
 
       <WorksFooter current="Mercado Pago" />
 
-      <p className="px-6 pb-8 text-sm text-muted">{t.copyright}</p>
+      <p className="px-[var(--inset)] pb-8 text-sm text-muted">{t.copyright}</p>
     </div>
   );
 }

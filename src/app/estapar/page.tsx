@@ -63,7 +63,7 @@ function GalleryImage({ img }: { img: Img }) {
 
 function TextBlock({ label, paragraphs }: { label?: string; paragraphs: readonly string[] }) {
   return (
-    <div className="px-6 border-b border-border py-16">
+    <div className="px-[var(--inset)] border-b border-border py-16">
       {label && <span className="text-sm text-muted">{label}</span>}
       <div className={label ? "mt-6 max-w-xl space-y-6" : "max-w-xl space-y-6"}>
         {paragraphs.map((p) => (
@@ -85,7 +85,7 @@ function EstaparContent() {
     <div className="animate-fade-in">
       <SiteHeader />
 
-      <div className="px-6 pt-1 pb-4">
+      <div className="px-[var(--inset)] pt-1 pb-4">
         <Link
           href="/works"
           className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors"
@@ -94,14 +94,14 @@ function EstaparContent() {
         </Link>
       </div>
 
-      <div className="px-6 border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
+      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
         <span className="text-base text-foreground whitespace-nowrap">Estapar</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.categories["Product Design"]}</span>
         <span className="text-sm text-muted whitespace-nowrap">2024</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.roles["Head of Design"]}</span>
       </div>
 
-      <div className="px-6 border-t border-b border-border py-16">
+      <div className="px-[var(--inset)] border-t border-b border-border py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{c.desc1}</p>
           <p className="text-base leading-snug text-foreground/70">{c.desc2}</p>
@@ -115,7 +115,7 @@ function EstaparContent() {
           href="https://www.estapar.com.br"
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex items-center justify-between px-6 py-5 transition-colors hover:bg-foreground hover:text-background"
+          className="group flex items-center justify-between px-[var(--inset)] py-5 transition-colors hover:bg-foreground hover:text-background"
         >
           <span className="text-sm text-foreground group-hover:text-background transition-colors">{t.common.liveProject}</span>
           <span className="text-sm text-muted group-hover:text-background transition-colors">↗</span>
@@ -177,7 +177,7 @@ function EstaparContent() {
 
       <WorksFooter current="Estapar" />
 
-      <p className="px-6 pb-8 text-sm text-muted">{t.copyright}</p>
+      <p className="px-[var(--inset)] pb-8 text-sm text-muted">{t.copyright}</p>
     </div>
   );
 }

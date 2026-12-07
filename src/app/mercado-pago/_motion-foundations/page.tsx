@@ -112,7 +112,7 @@ function MotionFoundationsContent() {
       <SiteHeader />
 
       {/* Back */}
-      <div className="px-6 pt-1 pb-4">
+      <div className="px-[var(--inset)] pt-1 pb-4">
         <Link
           href="/mercado-pago"
           className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors"
@@ -122,7 +122,7 @@ function MotionFoundationsContent() {
       </div>
 
       {/* Title + meta */}
-      <div className="px-6 border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
+      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
         <span className="text-base text-foreground whitespace-nowrap">Motion Foundations</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.categories["Design System"]}</span>
         <span className="text-sm text-muted whitespace-nowrap">2026</span>
@@ -130,7 +130,7 @@ function MotionFoundationsContent() {
       </div>
 
       {/* Intro */}
-      <div className="px-6 border-t border-b border-border py-16">
+      <div className="px-[var(--inset)] border-t border-b border-border py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{mp.intro1}</p>
           <p className="text-base leading-snug text-foreground/70">{mp.intro2}</p>
@@ -147,10 +147,10 @@ function MotionFoundationsContent() {
       {/* Foundations */}
       <Reveal>
         <div className="mt-16">
-          <div className="px-6 py-3 border-t border-b border-border">
+          <div className="px-[var(--inset)] py-3 border-t border-b border-border">
             <span className="text-sm text-foreground/30">{t.common.foundations}</span>
           </div>
-          <div className="px-6 pt-10 pb-16 grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8 max-w-4xl">
+          <div className="px-[var(--inset)] pt-10 pb-16 grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8 max-w-4xl">
             {mp.foundations.map((f) => (
               <div key={f.label} className="space-y-3">
                 <p className="text-sm text-foreground">{f.label}</p>
@@ -168,7 +168,7 @@ function MotionFoundationsContent() {
           <Reveal key={p.id}>
             <div className="mt-8">
               {/* Principle header */}
-              <div className="px-6 py-10 border-t border-b border-border">
+              <div className="px-[var(--inset)] py-10 border-t border-b border-border">
                 <div className="max-w-2xl space-y-4">
                   <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
                     <h2 className="text-base text-foreground">{tp.label}</h2>
@@ -186,7 +186,7 @@ function MotionFoundationsContent() {
 
               {/* Videos grid */}
               <div
-                className={`px-6 pt-8 pb-12 grid grid-cols-1 gap-10 lg:gap-6 ${
+                className={`px-[var(--inset)] pt-8 pb-12 grid grid-cols-1 gap-10 lg:gap-6 ${
                   p.examples.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
                 }`}
               >
@@ -207,7 +207,7 @@ function MotionFoundationsContent() {
 
       <WorksFooter current="Mercado Pago" />
 
-      <p className="px-6 pb-8 text-sm text-muted">{t.copyright}</p>
+      <p className="px-[var(--inset)] pb-8 text-sm text-muted">{t.copyright}</p>
     </div>
   );
 }

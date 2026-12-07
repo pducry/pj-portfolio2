@@ -28,7 +28,7 @@ const separator: Media      = { kind: "video", src: "/videos/uxevolve/separator-
 function SectionText({ label, text }: { label: string; text: string }) {
   return (
     <Reveal>
-      <div className="px-6 border-b border-border py-16">
+      <div className="px-[var(--inset)] border-b border-border py-16">
         <div className="max-w-xl space-y-4">
           <p className="text-xs text-muted">{label}</p>
           <p className="text-base leading-snug text-foreground/70">{text}</p>
@@ -82,7 +82,7 @@ function UxSummitContent() {
       <SiteHeader />
 
       {/* Back */}
-      <div className="px-6 pt-1 pb-4">
+      <div className="px-[var(--inset)] pt-1 pb-4">
         <Link
           href="/mercado-pago"
           className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors"
@@ -92,7 +92,7 @@ function UxSummitContent() {
       </div>
 
       {/* Title + meta */}
-      <div className="px-6 border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
+      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
         <span className="text-base text-foreground whitespace-nowrap">UxEvolve 2025</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.categories["Culture"]}</span>
         <span className="text-sm text-muted whitespace-nowrap">2025</span>
@@ -100,7 +100,7 @@ function UxSummitContent() {
       </div>
 
       {/* Intro */}
-      <div className="px-6 border-t border-b border-border py-16">
+      <div className="px-[var(--inset)] border-t border-b border-border py-16">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{ux.intro1}</p>
           <p className="text-base leading-snug text-foreground/70">{ux.intro2}</p>
@@ -174,7 +174,7 @@ function UxSummitContent() {
 
       <WorksFooter current="Mercado Pago" />
 
-      <p className="px-6 pb-8 text-sm text-muted">{t.copyright}</p>
+      <p className="px-[var(--inset)] pb-8 text-sm text-muted">{t.copyright}</p>
     </div>
   );
 }
