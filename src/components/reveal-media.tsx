@@ -26,6 +26,7 @@ export function RevealMedia({ item }: { item: MediaItem }) {
   return (
     <div
       ref={ref}
+      className="case-media"
       style={{
         transition: "opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1)",
         opacity: visible ? 1 : 0,

@@ -76,16 +76,16 @@ function ArtDirectionContent() {
       <div>
 
         {/* 7: full width hero */}
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage src="/projects/art-direction/ad_07.png" alt="Art Direction: Portrait yellow shirt" />
           </div>
         </Reveal>
 
         {/* 1+2: two columns */}
-        <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-border">
-            <div className="border-b lg:border-b-0 lg:border-r border-border">
+        <Reveal className="case-media">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div>
               <GalleryImage src="/projects/art-direction/ad_01.png" alt="Art Direction: NFC payment" fillCell />
             </div>
             <div>
@@ -95,9 +95,9 @@ function ArtDirectionContent() {
         </Reveal>
 
         {/* 4+5: two columns */}
-        <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-border">
-            <div className="border-b lg:border-b-0 lg:border-r border-border">
+        <Reveal className="case-media">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div>
               <GalleryImage src="/projects/art-direction/ad_04.png" alt="Art Direction: Phone on towel" fillCell />
             </div>
             <div>
@@ -107,9 +107,9 @@ function ArtDirectionContent() {
         </Reveal>
 
         {/* 6+15: paired campaign portraits */}
-        <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-border">
-            <div className="aspect-video lg:aspect-square border-b lg:border-b-0 lg:border-r border-border">
+        <Reveal className="case-media">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div className="aspect-video lg:aspect-square">
               <GalleryImage src="/projects/art-direction/ad_06.png" alt="Art Direction: Delivery boxes" width={1672} height={941} fillCell />
             </div>
             <div className="aspect-square">
@@ -119,9 +119,9 @@ function ArtDirectionContent() {
         </Reveal>
 
         {/* 9+10: two columns */}
-        <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-border">
-            <div className="border-b lg:border-b-0 lg:border-r border-border">
+        <Reveal className="case-media">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div>
               <GalleryImage src="/projects/art-direction/ad_09.jpg" alt="Art Direction: Card pulled from a handbag" width={1384} height={1032} fillCell />
             </div>
             <div>
@@ -131,9 +131,9 @@ function ArtDirectionContent() {
         </Reveal>
 
         {/* 11+12: two columns */}
-        <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-border">
-            <div className="border-b lg:border-b-0 lg:border-r border-border">
+        <Reveal className="case-media">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div>
               <GalleryImage src="/projects/art-direction/ad_11.jpg" alt="Art Direction: Laptop at the airport window" width={1372} height={959} fillCell />
             </div>
             <div>
@@ -143,20 +143,20 @@ function ArtDirectionContent() {
         </Reveal>
 
         {/* 14: full width campaign graphic */}
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage src="/projects/art-direction/ad_14.png" alt="Art Direction: Mercado Pago digital account landing hero" width={2632} height={1482} />
           </div>
         </Reveal>
 
         {/* 16+17: full-width campaign image collections */}
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage src="/projects/art-direction/ad_16.jpg" alt="Mercado Pago campaign collage with portraits, lifestyle scenes and an investment app" width={2535} height={1164} />
           </div>
         </Reveal>
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage src="/projects/art-direction/ad_17.jpg" alt="Mercado Pago campaign collage with payments, a video call and everyday moments" width={2537} height={1160} />
           </div>
         </Reveal>
@@ -172,15 +172,15 @@ function ArtDirectionContent() {
         </div>
 
         {/* Media Platform: image generator tool walkthrough video */}
-        <Reveal>
-          <div className="border-b border-border p-6">
+        <Reveal className="case-media">
+          <div>
             <video
               src={asset("/projects/art-direction/ad-media-platform.mp4")}
               autoPlay
               muted
               loop
               playsInline
-              className="mx-auto block h-auto w-[80%]"
+              className="block h-auto w-full"
             />
           </div>
         </Reveal>

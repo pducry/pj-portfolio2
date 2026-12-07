@@ -91,8 +91,8 @@ function VisualDesignContent() {
       </div>
 
       <div>
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage
               src="/projects/visual-design/vd_02.png"
               alt="Visual Design: Mercado Pago visual"
@@ -102,8 +102,8 @@ function VisualDesignContent() {
           </div>
         </Reveal>
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage
               src="/projects/visual-design/vd_04.png"
               alt="Visual Design: Mercado Pago visual"
@@ -113,8 +113,8 @@ function VisualDesignContent() {
           </div>
         </Reveal>
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage
               src="/projects/visual-design/vd_06.png"
               alt="Visual Design: Mercado Pago visual"
@@ -124,8 +124,8 @@ function VisualDesignContent() {
           </div>
         </Reveal>
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage
               src="/projects/visual-design/vd_07.png"
               alt="Visual Design: Mercado Pago visual"
@@ -135,8 +135,8 @@ function VisualDesignContent() {
           </div>
         </Reveal>
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage
               src="/projects/visual-design/vd_08.png"
               alt="Visual Design: Mercado Pago visual"
@@ -146,8 +146,8 @@ function VisualDesignContent() {
           </div>
         </Reveal>
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage
               src="/projects/visual-design/vd_14.png"
               alt="New UI Kit: campaign screen, money that yields every day and is always available"
@@ -158,12 +158,12 @@ function VisualDesignContent() {
         </Reveal>
 
         {/* Investments carousel slides, automatic side-scrolling carousel (same as UxEvolve 2026) */}
-        <Reveal>
-          <div className="overflow-hidden border-b border-border">
+        <Reveal className="case-media">
+          <div className="overflow-hidden">
             <div className="flex w-max animate-marquee">
               {[0, 1].map((dup) =>
                 imgsInvest.map((img) => (
-                  <div key={`${dup}-${img.src}`} className="h-64 lg:h-96 shrink-0 border-r border-border">
+                  <div key={`${dup}-${img.src}`} className="h-[11.2rem] lg:h-[16.8rem] shrink-0 border-r border-border">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={asset(img.src)}

@@ -62,12 +62,10 @@ function MediaCell({ m }: { m: Media }) {
 /** Two 16:9 cells side by side on desktop, stacked on mobile. */
 function TwoCol({ items }: { items: readonly [Media, Media] }) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-border">
-      {items.map((m, i) => (
+    <div className="case-media grid grid-cols-1 gap-8 lg:grid-cols-2">
+      {items.map((m) => (
         <Reveal key={m.src}>
-          <div className={i === 0 ? "border-b lg:border-b-0 lg:border-r border-border" : ""}>
-            <MediaCell m={m} />
-          </div>
+          <MediaCell m={m} />
         </Reveal>
       ))}
     </div>
@@ -110,8 +108,8 @@ function UxSummitContent() {
       </div>
 
       {/* Opener: highlight reel */}
-      <Reveal>
-        <div className="border-b border-border">
+      <Reveal className="case-media">
+        <div>
           <video
             src={asset("/videos/uxevolve/close-all.mp4")}
             autoPlay
@@ -129,8 +127,8 @@ function UxSummitContent() {
 
         <TwoCol items={[slideColors, slideType]} />
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <MediaCell m={slideBadge} />
           </div>
         </Reveal>
@@ -138,8 +136,8 @@ function UxSummitContent() {
         {/* Separators: the transition loops, each paired with the slide that uses its background */}
         <SectionText label={ux.separatorsLabel} text={ux.separatorsText} />
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <MediaCell m={separator} />
           </div>
         </Reveal>
@@ -154,12 +152,12 @@ function UxSummitContent() {
         <SectionText label={ux.evolutionLabel} text={ux.evolutionText} />
 
         {/* Slide backgrounds, automatic side-scrolling carousel */}
-        <Reveal>
-          <div className="overflow-hidden border-b border-border">
+        <Reveal className="case-media">
+          <div className="overflow-hidden">
             <div className="flex w-max animate-marquee">
               {[0, 1].map((dup) =>
                 [1, 2, 3, 4].map((i) => (
-                  <div key={`${dup}-${i}`} className="h-64 lg:h-96 shrink-0 border-r border-border">
+                  <div key={`${dup}-${i}`} className="h-[11.2rem] lg:h-[16.8rem] shrink-0 border-r border-border">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={asset(`/images/uxevolve/bg-${i}.jpg`)}

@@ -89,8 +89,7 @@ export default function ArtasPage() {
         ))}
       </div>
 
-      {/* Video */}
-      <div className="px-6 pb-6">
+      <div className="case-media">
         <video
           src={asset("/videos/ARTAS.mp4")}
           autoPlay
@@ -101,14 +100,14 @@ export default function ArtasPage() {
         />
       </div>
 
-      <div className="px-6 pb-6">
+      <div className="case-media">
         <Image
           src={asset("/projects/artas/artas_01.png")}
           alt="ARTAS: metal name badge on dark fabric"
           width={1672}
           height={941}
           className="w-full h-auto"
-          sizes="100vw"
+          sizes="70vw"
         />
       </div>
 

@@ -126,17 +126,10 @@ function GalleryImage({ img, priority = false }: { img: Img; priority?: boolean 
 /** Two images side by side on desktop, stacked on mobile. Pair images of the same aspect ratio. */
 function TwoCol({ imgs }: { imgs: readonly [Img, Img] }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 border-b border-border">
-      {imgs.map((img, i) => (
+    <div className="case-media grid grid-cols-1 gap-8 md:grid-cols-2">
+      {imgs.map((img) => (
         <Reveal key={img.src}>
-          <div
-            className={[
-              "border-border",
-              i === 0 ? "border-b md:border-b-0 md:border-r" : "",
-            ].join(" ")}
-          >
-            <GalleryImage img={img} />
-          </div>
+          <GalleryImage img={img} />
         </Reveal>
       ))}
     </div>
@@ -190,24 +183,24 @@ function DescomplicaContent() {
       </div>
 
       <div>
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage img={imgHero} priority />
           </div>
         </Reveal>
 
         <TextBlock paragraphs={[c.brand1, c.brand2]} />
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage img={imgStudio} />
           </div>
         </Reveal>
 
         <TwoCol imgs={imgsBrandSystem} />
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage img={imgIllustration} />
           </div>
         </Reveal>
@@ -216,30 +209,30 @@ function DescomplicaContent() {
 
         <TwoCol imgs={imgsStreet} />
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage img={imgBillboard} />
           </div>
         </Reveal>
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage img={imgPosters} />
           </div>
         </Reveal>
 
         <TextBlock paragraphs={[c.system1, c.system2]} />
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage img={imgDesignSystem} />
           </div>
         </Reveal>
 
         <TwoCol imgs={imgsPlatform} />
 
-        <Reveal>
-          <div className="border-b border-border">
+        <Reveal className="case-media">
+          <div>
             <GalleryImage img={imgPlantao} />
           </div>
         </Reveal>
