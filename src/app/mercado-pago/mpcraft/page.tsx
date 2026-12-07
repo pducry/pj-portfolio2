@@ -43,7 +43,7 @@ function MPCraftContent() {
           width={2880}
           height={1800}
           className="w-full h-auto"
-          sizes="80.5vw"
+          sizes="calc(100vw - 80px)"
           priority
         />
       </div>

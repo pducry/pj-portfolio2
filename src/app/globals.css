@@ -6,9 +6,9 @@
   --muted: #525252;
   --border: #e5e5e5;
   --card: #f5f5f5;
-  /* Shared with the case image frame: (100% - 80.5%) / 2 */
-  --inset: 9.75%;
-  --frame: 80.5%;
+  /* Shared edge for text and images. Fixed so it stays in proportion with the 18px type. */
+  --inset: 40px;
+  --frame: calc(100% - 2 * var(--inset));
 }
 
 .dark {
@@ -92,9 +92,7 @@ body::-webkit-scrollbar {
   animation: fade-in 0.4s ease-out both;
 }
 
-/* Internal case media.
-   80.5% is 15% larger than the previous 70% frame.
-   9.75% is the side inset of that frame, and the same space above and below. */
+/* Internal case media. The frame uses the same inset as the text, on every side. */
 .case-media {
   width: var(--frame);
   margin-inline: auto;
@@ -106,8 +104,8 @@ body::-webkit-scrollbar {
 }
 
 .case-split {
-  column-gap: 9.75cqw;
-  row-gap: 9.75cqw;
+  column-gap: var(--inset);
+  row-gap: var(--inset);
 }
 
 img.case-media,

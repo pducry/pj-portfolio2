@@ -107,7 +107,7 @@ export default function ArtasPage() {
           width={1672}
           height={941}
           className="w-full h-auto"
-          sizes="80.5vw"
+          sizes="calc(100vw - 80px)"
         />
       </div>
 

@@ -55,7 +55,7 @@ function GalleryImage({ img }: { img: Img }) {
         width={img.width}
         height={img.height}
         className="w-full h-auto"
-        sizes="80.5vw"
+        sizes="calc(100vw - 80px)"
       />
     </div>
   );
