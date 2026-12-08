@@ -353,6 +353,11 @@ export const translations = {
         system1:    "On the product side, I drove the design of the learning platform and built the design systems behind it: modular, scalable patterns that let branding, landing pages and digital product move fast without losing coherence.",
         system2:    "None of it holds without people. I hired, created and organized the design teams, defining roles, rituals and critique culture, so that the level of craft kept rising as the company grew, and brand and product kept evolving together.",
       },
+      myPhone: {
+        desc1: "My Phone is a modular phone designed as two precise parts. The Omni camera sits on the body, or beside it, so the object can be rearranged instead of sealed into a single slab.",
+        desc2: "The identity stays almost silent. A grayscale runs from ink to paper, and three signal colors are kept for the moments that need a voice. The same quiet carries the interface: plain type, wide space, and the product shown at the scale of the hand.",
+        desc3: "The case brings the object, the brand system and the surfaces around them into one language: the phone, the app, the site and the campaign that puts the product in the city.",
+      },
       estapar: {
         desc1: "Estapar is one of Brazil's largest parking and urban mobility companies, operating parking facilities, on-street solutions and digital services for drivers, businesses and cities across the country.",
         desc2: "Redesign of the company's website. The work brings a clearer structure to a broad portfolio of services, a more confident visual language and a mobile-first experience, turning the site into a real entry point for drivers, partners and businesses.",
@@ -718,6 +723,11 @@ export const translations = {
         campaign2:  "Essa mesma linguagem precisava converter. Fui responsável pela estratégia e execução das landing pages, o ponto onde a marca encontra a aquisição: estrutura, hierarquia de mensagem, sistema visual e ciclos de iteração construídos em torno do que de fato movia as matrículas.",
         system1:    "No lado do produto, conduzi o design da plataforma de ensino e construí os design systems por trás dela: padrões modulares e escaláveis que permitem que marca, landing pages e produto digital avancem rápido sem perder coerência.",
         system2:    "Nada disso se sustenta sem pessoas. Contratei, criei e organizei os times de design, definindo papéis, rituais e cultura de crítica, para que o nível de craft continuasse subindo conforme a empresa crescia, e marca e produto seguissem evoluindo juntos.",
+      },
+      myPhone: {
+        desc1: "My Phone é um telefone modular desenhado como duas peças precisas. A câmera Omni senta sobre o corpo, ou ao lado dele, para que o objeto possa ser rearranjado em vez de selado numa única placa.",
+        desc2: "A identidade permanece quase silenciosa. Uma escala de cinza vai da tinta ao papel, e três cores de sinal ficam reservadas aos momentos que pedem voz. O mesmo silêncio atravessa a interface: tipografia direta, espaço largo e o produto mostrado na escala da mão.",
+        desc3: "O case reúne o objeto, o sistema de marca e as superfícies ao redor numa só linguagem: o telefone, o app, o site e a campanha que coloca o produto na cidade.",
       },
       estapar: {
         desc1: "A Estapar é uma das maiores empresas de estacionamento e mobilidade urbana do Brasil, operando estacionamentos, soluções de rua e serviços digitais para motoristas, empresas e cidades em todo o país.",
