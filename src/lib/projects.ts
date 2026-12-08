@@ -8,6 +8,7 @@ export type Project = {
 
 export const projects: Project[] = [
   { category: "Product Design", year: "2026", name: "Mercado Pago",              role: "Design Manager",  href: "/mercado-pago" },
+  { category: "Product Design", year: "2026", name: "My Phone",                  role: "Designer",        href: "/my-phone" },
   { category: "Product Design", year: "2024", name: "Mude",                      role: "Head of Design",  href: "/mude"      },
   { category: "Product Design", year: "2024", name: "Caju",                      role: "Head of Design",  href: "/caju"      },
   { category: "Product Design", year: "2024", name: "Estapar",                   role: "Head of Design",  href: "/estapar"   },
