@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { SiteHeader } from "@/components/site-header";
 import { WorksFooter } from "@/components/works-footer";
+import { CaseLink } from "@/components/case-link";
 import { asset } from "@/lib/asset";
 import { useLang } from "@/components/language-provider";
 import { translations } from "@/lib/translations";
@@ -73,19 +74,9 @@ export default function ArtasPage() {
         </div>
       </div>
 
-      {/* Links */}
-      <div>
+      <div className="flex flex-col gap-4">
         {links.map(({ label, href }) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center justify-between px-[var(--inset)] py-5 transition-colors hover:bg-foreground hover:text-background"
-          >
-            <span className="text-sm text-foreground group-hover:text-background transition-colors">{label}</span>
-            <span className="text-sm text-muted group-hover:text-background transition-colors">↗</span>
-          </a>
+          <CaseLink key={label} href={href}>{label}</CaseLink>
         ))}
       </div>
 

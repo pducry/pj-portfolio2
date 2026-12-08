@@ -5,6 +5,7 @@ import Image from "next/image";
 import { SiteHeader } from "@/components/site-header";
 import { Reveal } from "@/components/reveal";
 import { WorksFooter } from "@/components/works-footer";
+import { CaseLink } from "@/components/case-link";
 import { asset } from "@/lib/asset";
 import { useLang } from "@/components/language-provider";
 import { translations } from "@/lib/translations";
@@ -109,17 +110,8 @@ function EstaparContent() {
         </div>
       </div>
 
-      {/* Live project link */}
-      <div>
-        <a
-          href="https://www.estapar.com.br"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group flex items-center justify-between px-[var(--inset)] py-5 transition-colors hover:bg-foreground hover:text-background"
-        >
-          <span className="text-sm text-foreground group-hover:text-background transition-colors">{t.common.liveProject}</span>
-          <span className="text-sm text-muted group-hover:text-background transition-colors">↗</span>
-        </a>
+      <div className="flex flex-col gap-4">
+        <CaseLink href="https://www.estapar.com.br">{t.common.liveProject}</CaseLink>
       </div>
 
       <div>
