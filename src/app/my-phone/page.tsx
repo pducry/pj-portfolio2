@@ -44,6 +44,7 @@ export default function MyPhonePage() {
           <p className="text-base leading-snug text-foreground/70">{c.desc1}</p>
           <p className="text-base leading-snug text-foreground/70">{c.desc2}</p>
           <p className="text-base leading-snug text-foreground/70">{c.desc3}</p>
+          <p className="text-base leading-snug text-foreground/70">{c.credit}</p>
         </div>
       </div>
 
