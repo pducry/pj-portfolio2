@@ -81,11 +81,6 @@ export default function MyPhonePage() {
           right={{ src: "/projects/my-phone/modules.webp", alt: "Two Omni modules standing, one with the camera on the corner and one with the camera bar" }}
         />
 
-        <Still
-          src="/projects/my-phone/front.webp"
-          alt="My Phone seen from the back and from the screen, side by side"
-        />
-
         <Pair
           left={{ src: "/projects/my-phone/mark.webp", alt: "My Phone mark on its construction grid" }}
           right={{ src: "/projects/my-phone/palette.webp", alt: "My Phone brand book: a grayscale primary palette and yellow, orange and purple signal colors" }}
