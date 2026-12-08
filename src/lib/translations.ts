@@ -357,6 +357,7 @@ export const translations = {
         desc1: "My Phone is a modular phone designed as two precise parts. The Omni camera sits on the body, or beside it, so the object can be rearranged instead of sealed into a single slab.",
         desc2: "The identity stays almost silent. A grayscale runs from ink to paper, and three signal colors are kept for the moments that need a voice. The same quiet carries the interface: plain type, wide space, and the product shown at the scale of the hand.",
         desc3: "The case brings the object, the brand system and the surfaces around them into one language: the phone, the app, the site and the campaign that puts the product in the city.",
+        credit: "Credits to Andrey Avgust, for the product design shown here.",
       },
       estapar: {
         desc1: "Estapar is one of Brazil's largest parking and urban mobility companies, operating parking facilities, on-street solutions and digital services for drivers, businesses and cities across the country.",
@@ -728,6 +729,7 @@ export const translations = {
         desc1: "My Phone é um telefone modular desenhado como duas peças precisas. A câmera Omni senta sobre o corpo, ou ao lado dele, para que o objeto possa ser rearranjado em vez de selado numa única placa.",
         desc2: "A identidade permanece quase silenciosa. Uma escala de cinza vai da tinta ao papel, e três cores de sinal ficam reservadas aos momentos que pedem voz. O mesmo silêncio atravessa a interface: tipografia direta, espaço largo e o produto mostrado na escala da mão.",
         desc3: "O case reúne o objeto, o sistema de marca e as superfícies ao redor numa só linguagem: o telefone, o app, o site e a campanha que coloca o produto na cidade.",
+        credit: "Créditos a Andrey Avgust, pelo design do produto apresentado.",
       },
       estapar: {
         desc1: "A Estapar é uma das maiores empresas de estacionamento e mobilidade urbana do Brasil, operando estacionamentos, soluções de rua e serviços digitais para motoristas, empresas e cidades em todo o país.",
