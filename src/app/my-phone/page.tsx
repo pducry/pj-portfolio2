@@ -7,15 +7,25 @@ import { asset } from "@/lib/asset";
 import { useLang } from "@/components/language-provider";
 import { translations } from "@/lib/translations";
 
-const images = [
-  { src: "/projects/my-phone/01-object.webp", alt: "My Phone: the Omni camera module set on the body, with a mountain on the screen" },
-  { src: "/projects/my-phone/02-modules.webp", alt: "My Phone: two Omni modules standing, one with the camera on the corner and one with the camera bar" },
-  { src: "/projects/my-phone/03-palette.webp", alt: "My Phone brand book: a grayscale primary palette and yellow, orange and purple signal colors" },
-  { src: "/projects/my-phone/04-phones.webp", alt: "My Phone app on three phones: the product, Omni Camera, and camera features" },
-  { src: "/projects/my-phone/05-tablet.webp", alt: "My Phone site on a tablet: The Definitive Case, with the product below the fold" },
-  { src: "/projects/my-phone/06-site.webp", alt: "My Phone site: New Camera Omni Features, with the product and a list of sections" },
-  { src: "/projects/my-phone/07-campaign.webp", alt: "My Phone campaign on a city billboard, the product beside a mountain photograph" },
-];
+function Still({ src, alt }: { src: string; alt: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={asset(src)} alt={alt} className="case-media h-auto" />
+  );
+}
+
+function Pair({ left, right }: { left: { src: string; alt: string }; right: { src: string; alt: string } }) {
+  return (
+    <div className="case-media">
+      <div className="case-split grid grid-cols-1 lg:grid-cols-2">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset(left.src)} alt={left.alt} className="h-auto w-full" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset(right.src)} alt={right.alt} className="h-auto w-full" />
+      </div>
+    </div>
+  );
+}
 
 export default function MyPhonePage() {
   const { lang } = useLang();
@@ -48,11 +58,43 @@ export default function MyPhonePage() {
         </div>
       </div>
 
-      <div className="pb-6">
-        {images.map((img) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={img.src} src={asset(img.src)} alt={img.alt} className="case-media h-auto" />
-        ))}
+      <div>
+        <div className="case-media">
+          <video
+            src={asset("/projects/my-phone/film.mp4")}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="block h-auto w-full"
+            aria-label="My Phone, the Omni module turning beside the body"
+          />
+        </div>
+
+        <Still
+          src="/projects/my-phone/object.webp"
+          alt="My Phone with the Omni camera module set on the body and a mountain on the screen"
+        />
+
+        <Pair
+          left={{ src: "/projects/my-phone/detail.webp", alt: "Close view of the Omni camera lens and the flash" }}
+          right={{ src: "/projects/my-phone/modules.webp", alt: "Two Omni modules standing, one with the camera on the corner and one with the camera bar" }}
+        />
+
+        <Still
+          src="/projects/my-phone/front.webp"
+          alt="My Phone seen from the back and from the screen, side by side"
+        />
+
+        <Pair
+          left={{ src: "/projects/my-phone/mark.webp", alt: "My Phone mark on its construction grid" }}
+          right={{ src: "/projects/my-phone/palette.webp", alt: "My Phone brand book: a grayscale primary palette and yellow, orange and purple signal colors" }}
+        />
+
+        <Still
+          src="/projects/my-phone/site.webp"
+          alt="My Phone site: New Camera Omni Features, with the product and a list of sections"
+        />
       </div>
 
       <WorksFooter current="My Phone" />
