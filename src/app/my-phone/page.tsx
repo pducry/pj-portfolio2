@@ -90,6 +90,11 @@ export default function MyPhonePage() {
           src="/projects/my-phone/site.webp"
           alt="My Phone site: New Camera Omni Features, with the product and a list of sections"
         />
+
+        <Still
+          src="/projects/my-phone/door.webp"
+          alt="The My Phone mark on a frosted glass door"
+        />
       </div>
 
       <WorksFooter current="My Phone" />
