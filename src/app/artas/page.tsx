@@ -74,7 +74,7 @@ export default function ArtasPage() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 px-[var(--inset)]">
+      <div className="flex flex-wrap items-center gap-4 px-[var(--inset)]">
         {links.map(({ label, href }) => (
           <CaseLink key={label} href={href}>{label}</CaseLink>
         ))}
