@@ -58,7 +58,7 @@ export function MobileMenu() {
 
   const bg     = theme === "dark" ? "#161616" : "#ffffff";
   const fg     = theme === "dark" ? "#ededed" : "#0a0a0a";
-  const border = theme === "dark" ? "1px solid #2a2a2a" : "1px solid #e5e5e5";
+  const border = theme === "dark" ? "1px solid #2a2a2a" : "1px solid #b7b2a6";
   const pill   = theme === "dark" ? "rgba(237,237,237,0.08)" : "rgba(10,10,10,0.06)";
 
   const menu = (
