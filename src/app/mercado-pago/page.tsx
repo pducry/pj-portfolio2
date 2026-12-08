@@ -87,7 +87,7 @@ function MercadoPagoContent() {
       {/* Projects list */}
       <div>
         <Reveal>
-          <div className="px-[var(--inset)] py-3">
+          <div className="px-[var(--inset)] py-3 border-b border-border">
             <span className="text-sm text-foreground/30">{t.common.projects}</span>
           </div>
         </Reveal>
@@ -95,7 +95,7 @@ function MercadoPagoContent() {
         {subProjects.map((p) => {
           const linked = !!p.href;
           const row = (
-            <div className={`group grid items-baseline gap-x-6 px-[var(--inset)] py-5 transition-colors grid-cols-[48px_1fr_auto] lg:grid-cols-[64px_200px_1fr_24px] ${linked ? "hover:bg-foreground cursor-pointer" : ""}`}>
+            <div className={`group grid items-baseline gap-x-6 border-b border-border px-[var(--inset)] py-5 transition-colors grid-cols-[48px_1fr_auto] lg:grid-cols-[64px_200px_1fr_24px] ${linked ? "hover:bg-foreground cursor-pointer" : ""}`}>
               <span className={`text-sm tabular-nums whitespace-nowrap text-muted ${linked ? "transition-colors group-hover:text-background" : ""}`}>
                 {p.year}
               </span>
