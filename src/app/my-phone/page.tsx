@@ -92,6 +92,11 @@ export default function MyPhonePage() {
         />
 
         <Still
+          src="/projects/my-phone/tablet.webp"
+          alt="My Phone site on a tablet: The phone that last long forever"
+        />
+
+        <Still
           src="/projects/my-phone/door.webp"
           alt="The My Phone mark on a frosted glass door"
         />
