@@ -96,14 +96,9 @@ export default function MyPhonePage() {
           alt="My Phone site: New Camera Omni Features, with the product and a list of sections"
         />
 
-        <Still
-          src="/projects/my-phone/tablet.webp"
-          alt="My Phone site on a tablet: The phone that last long forever"
-        />
-
-        <Still
-          src="/projects/my-phone/door.webp"
-          alt="The My Phone mark on a frosted glass door"
+        <Pair
+          left={{ src: "/projects/my-phone/tablet.webp", alt: "My Phone site on a tablet: The phone that last long forever" }}
+          right={{ src: "/projects/my-phone/door.webp", alt: "The My Phone mark on a frosted glass door" }}
         />
       </div>
 
