@@ -77,7 +77,7 @@ export function MobileMenu() {
           <span style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#ef4444", flexShrink: 0, display: "block" }} />
           <span style={{ fontSize: 14, fontWeight: 500, color: fg }}>Pedro Julien</span>
         </Link>
-        <button onClick={close} aria-label={t.nav.closeMenu} style={{ width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, color: fg, background: "none", border: "none", cursor: "pointer" }}>
+        <button onClick={close} aria-label={t.nav.closeMenu} style={{ width: 40, height: 40, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, color: fg, background: "none", border: "none", cursor: "pointer" }}>
           ×
         </button>
       </div>
@@ -95,36 +95,36 @@ export function MobileMenu() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                padding: "24px 0",
+                padding: "16px 0",
                 borderBottom: border,
                 textDecoration: "none",
                 color: isActive ? fg : `${fg}99`,
-                fontSize: 30,
-                fontWeight: 600,
+                fontSize: 16,
+                fontWeight: 500,
               }}
             >
               {label}
-              <span style={{ fontSize: 18, color: `${fg}66` }}>{isActive ? "●" : "→"}</span>
+              <span style={{ fontSize: 13, color: `${fg}66` }}>{isActive ? "●" : "→"}</span>
             </Link>
           );
         })}
       </nav>
 
       {/* Bottom controls */}
-      <div style={{ padding: "20px 24px 48px", display: "flex", flexWrap: "wrap", gap: 12, borderTop: border }}>
+      <div style={{ padding: "16px 24px 32px", display: "flex", flexWrap: "wrap", gap: 8, borderTop: border }}>
         {/* Lang */}
-        <div style={{ display: "flex", borderRadius: 999, padding: 3, backgroundColor: pill }}>
+        <div style={{ display: "flex", alignItems: "center", borderRadius: 999, padding: 2, backgroundColor: pill }}>
           {(["en", "pt"] as const).map((l) => (
-            <button key={l} onClick={() => lang !== l && toggleLang()} style={{ padding: "10px 22px", borderRadius: 999, border: "none", cursor: "pointer", fontSize: 30, fontWeight: lang === l ? 600 : 400, backgroundColor: lang === l ? bg : "transparent", color: lang === l ? fg : `${fg}55` }}>
+            <button key={l} onClick={() => lang !== l && toggleLang()} style={{ padding: "6px 12px", minHeight: 32, borderRadius: 999, border: "none", cursor: "pointer", fontSize: 12, fontWeight: lang === l ? 500 : 400, backgroundColor: lang === l ? bg : "transparent", color: lang === l ? fg : `${fg}55` }}>
               {l.toUpperCase()}
             </button>
           ))}
         </div>
 
         {/* Theme */}
-        <div style={{ display: "flex", borderRadius: 999, padding: 3, backgroundColor: pill }}>
+        <div style={{ display: "flex", alignItems: "center", borderRadius: 999, padding: 2, backgroundColor: pill }}>
           {(["light", "dark"] as const).map((th) => (
-            <button key={th} onClick={() => theme !== th && toggleTheme()} style={{ padding: "10px 22px", borderRadius: 999, border: "none", cursor: "pointer", fontSize: 30, fontWeight: theme === th ? 600 : 400, backgroundColor: theme === th ? bg : "transparent", color: theme === th ? fg : `${fg}55`, textTransform: "capitalize" }}>
+            <button key={th} onClick={() => theme !== th && toggleTheme()} style={{ padding: "6px 12px", minHeight: 32, borderRadius: 999, border: "none", cursor: "pointer", fontSize: 12, fontWeight: theme === th ? 500 : 400, backgroundColor: theme === th ? bg : "transparent", color: theme === th ? fg : `${fg}55`, textTransform: "capitalize" }}>
               {th === "light" ? t.nav.light : t.nav.dark}
             </button>
           ))}

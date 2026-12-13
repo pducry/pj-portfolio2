@@ -77,15 +77,15 @@ export default function Contact() {
       {/* Intro */}
       <div className="px-[var(--inset)] pt-6 pb-8">
         <div className="max-w-xl space-y-5">
-          <p className="text-2xl lg:text-[18px] leading-snug text-foreground/75">
+          <p className="text-base leading-snug text-foreground/75">
             {a.intro1}
           </p>
-          <p className="text-2xl lg:text-[18px] leading-snug text-foreground/75">
+          <p className="text-base leading-snug text-foreground/75">
             {a.intro2a}{" "}
             <span className="text-foreground font-medium">FFForma</span>
             {a.intro2b}
           </p>
-          <p className="pt-1 text-lg lg:text-[18px] leading-relaxed text-muted italic">
+          <p className="pt-1 text-base leading-relaxed text-muted italic">
             {a.quote}
           </p>
         </div>
