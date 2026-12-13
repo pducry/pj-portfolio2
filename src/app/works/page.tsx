@@ -120,8 +120,8 @@ export default function Bio() {
       {/* Intro */}
       <div className="px-[var(--inset)] py-6">
         <div className="max-w-xl space-y-6">
-          <p className="text-2xl lg:text-[18px] leading-snug text-foreground/75">{t.bio.p1}</p>
-          <p className="text-2xl lg:text-[18px] leading-tight text-foreground/75">
+          <p className="text-base leading-snug text-foreground/75">{t.bio.p1}</p>
+          <p className="text-base leading-tight text-foreground/75">
             {t.bio.p4a}{" "}
             <a
               href="https://ffforma.design/"
@@ -135,7 +135,7 @@ export default function Bio() {
           </p>
           <a
             href="mailto:pducry@gmail.com"
-            className="inline-flex items-center gap-2 text-2xl lg:text-[18px] text-foreground hover:opacity-60 transition-opacity"
+            className="inline-flex items-center gap-2 text-base text-foreground hover:opacity-60 transition-opacity"
           >
             {t.bio.cta} →
           </a>
