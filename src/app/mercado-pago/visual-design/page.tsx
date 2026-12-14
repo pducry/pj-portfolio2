@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { SiteHeader } from "@/components/site-header";
@@ -45,6 +46,49 @@ const imgsInvest: readonly Img[] = [
   { src: "/projects/visual-design/vd_12.jpg", alt: "New UI Kit: investments carousel, investment funds with a glass of coins", width: 1600, height: 843 },
   { src: "/projects/visual-design/vd_13.jpg", alt: "New UI Kit: investments carousel, crypto market with a stack of coins", width: 1600, height: 843 },
 ];
+
+/** Auto-scrolling strip. Plays when on screen so mobile Safari actually starts the loop. */
+function InvestmentsMarquee() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [playing, setPlaying] = useState(true);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setPlaying(entry.isIntersecting),
+      { threshold: 0 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className="overflow-hidden">
+      <div
+        className="flex w-max animate-marquee"
+        style={{ animationPlayState: playing ? "running" : "paused" }}
+      >
+        {[0, 1].map((dup) =>
+          imgsInvest.map((img) => (
+            <div
+              key={`${dup}-${img.src}`}
+              className="h-[8.5rem] shrink-0 border-r border-border lg:h-[19.32rem]"
+              style={{ aspectRatio: `${img.width} / ${img.height}` }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={asset(img.src)}
+                alt={img.alt}
+                className="h-full w-auto object-cover"
+              />
+            </div>
+          )),
+        )}
+      </div>
+    </div>
+  );
+}
 
 function VisualDesignContent() {
   const { lang } = useLang();
@@ -149,24 +193,9 @@ function VisualDesignContent() {
           </div>
         </Reveal>
 
-        {/* Investments carousel slides, automatic side-scrolling carousel (same as UxEvolve 2026) */}
-        <Reveal className="case-media">
-          <div className="overflow-hidden">
-            <div className="flex w-max animate-marquee">
-              {[0, 1].map((dup) =>
-                imgsInvest.map((img) => (
-                  <div key={`${dup}-${img.src}`} className="h-[12.88rem] lg:h-[19.32rem] shrink-0 border-r border-border">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={asset(img.src)}
-                      alt={img.alt}
-                      className="h-full w-auto object-cover"
-                    />
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
+        {/* Investments carousel. Full-bleed and smaller on mobile so two slides cross the screen, like desktop. */}
+        <Reveal className="case-media case-marquee" y={0}>
+          <InvestmentsMarquee />
         </Reveal>
       </div>
 
