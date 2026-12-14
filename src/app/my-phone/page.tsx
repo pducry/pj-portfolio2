@@ -96,11 +96,6 @@ export default function MyPhonePage() {
           alt="My Phone with the Omni camera module set on the body and a mountain on the screen"
         />
 
-        <Pair
-          left={{ src: "/projects/my-phone/detail.webp", alt: "Close view of the Omni camera lens and the flash" }}
-          right={{ src: "/projects/my-phone/modules.webp", alt: "Two Omni modules standing, one with the camera on the corner and one with the camera bar" }}
-        />
-
         <Still
           src="/projects/my-phone/bodies.webp"
           alt="Two My Phone bodies side by side, the shorter one with the corner camera and the taller one with the camera bar"
