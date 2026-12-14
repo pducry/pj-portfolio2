@@ -71,6 +71,26 @@ export default function MyPhonePage() {
           />
         </div>
 
+        <Pair
+          left={{ src: "/projects/my-phone/mark.webp", alt: "My Phone mark on its construction grid" }}
+          right={{ src: "/projects/my-phone/palette.webp", alt: "My Phone brand book: a grayscale primary palette and yellow, orange and purple signal colors" }}
+        />
+
+        <Still
+          src="/projects/my-phone/door.webp"
+          alt="The My Phone mark on a frosted glass door"
+        />
+
+        <Still
+          src="/projects/my-phone/tablet.webp"
+          alt="My Phone site on a tablet: The phone that last long forever"
+        />
+
+        <Still
+          src="/projects/my-phone/site.webp"
+          alt="My Phone site: New Camera Omni Features, with the product and a list of sections"
+        />
+
         <Still
           src="/projects/my-phone/object.webp"
           alt="My Phone with the Omni camera module set on the body and a mountain on the screen"
@@ -81,24 +101,9 @@ export default function MyPhonePage() {
           right={{ src: "/projects/my-phone/modules.webp", alt: "Two Omni modules standing, one with the camera on the corner and one with the camera bar" }}
         />
 
-        <Pair
-          left={{ src: "/projects/my-phone/mark.webp", alt: "My Phone mark on its construction grid" }}
-          right={{ src: "/projects/my-phone/palette.webp", alt: "My Phone brand book: a grayscale primary palette and yellow, orange and purple signal colors" }}
-        />
-
         <Still
-          src="/projects/my-phone/site.webp"
-          alt="My Phone site: New Camera Omni Features, with the product and a list of sections"
-        />
-
-        <Still
-          src="/projects/my-phone/tablet.webp"
-          alt="My Phone site on a tablet: The phone that last long forever"
-        />
-
-        <Pair
-          left={{ src: "/projects/my-phone/bodies.webp", alt: "Two My Phone bodies side by side, the shorter one with the corner camera and the taller one with the camera bar" }}
-          right={{ src: "/projects/my-phone/door.webp", alt: "The My Phone mark on a frosted glass door" }}
+          src="/projects/my-phone/bodies.webp"
+          alt="Two My Phone bodies side by side, the shorter one with the corner camera and the taller one with the camera bar"
         />
       </div>
 
