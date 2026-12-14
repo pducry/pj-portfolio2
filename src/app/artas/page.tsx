@@ -60,7 +60,7 @@ export default function ArtasPage() {
       </div>
 
       {/* Description */}
-      <div className="px-[var(--inset)] py-16">
+      <div className="case-copy">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">
             {t.pages.artas.desc1}

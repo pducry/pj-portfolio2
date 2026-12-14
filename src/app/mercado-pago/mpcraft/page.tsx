@@ -49,7 +49,7 @@ function MPCraftContent() {
       </div>
 
       {/* Intro */}
-      <div className="px-[var(--inset)] py-16">
+      <div className="case-copy">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{mp.intro1}</p>
           <p className="text-base leading-snug text-foreground/70">{mp.intro2}</p>
@@ -116,7 +116,7 @@ function MPCraftContent() {
           <div className="px-[var(--inset)] py-3">
             <span className="text-sm text-foreground/30">{mp.agenticLabel}</span>
           </div>
-          <div className="px-[var(--inset)] py-16 max-w-xl">
+          <div className="case-copy max-w-xl">
             <p className="text-sm text-muted leading-snug">{mp.agenticIntro}</p>
           </div>
           <div>

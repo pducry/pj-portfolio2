@@ -13,7 +13,7 @@ export function WorksFooter({ current }: { current: string }) {
   const linked = (p: (typeof projects)[0]) => !!p.href;
 
   return (
-    <div className="mt-16 border-t border-border">
+    <div className="mt-[var(--module-gap)] border-t border-border lg:mt-16">
       <div className="px-[var(--inset)] py-3 border-b border-border">
         <span className="text-sm text-foreground/30">{t.common.worksSection}</span>
       </div>
