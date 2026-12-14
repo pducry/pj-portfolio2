@@ -76,7 +76,7 @@ export default function CombustionPage() {
       <div className="lg:ml-[40%] pt-[57px]">
 
         {/* Mobile info */}
-        <div className="lg:hidden px-[var(--inset)] py-16 space-y-6">
+        <div className="lg:hidden case-copy space-y-6">
           <h1 className="text-3xl font-semibold tracking-tight">Combustion</h1>
           <div className="flex flex-wrap gap-x-6 gap-y-3">
             <div>

@@ -10,6 +10,8 @@
   /* Shared edge for text and images. Fixed so it stays in proportion with the 18px type. */
   --inset: 40px;
   --frame: calc(100% - 2 * var(--inset));
+  /* Vertical rhythm between case copy and media. Tighter on small screens. */
+  --module-gap: 24px;
 }
 
 .dark {
@@ -49,6 +51,10 @@ img {
 @media (min-width: 1024px) {
   html {
     font-size: 18px;
+  }
+
+  :root {
+    --module-gap: 40px;
   }
 }
 
@@ -97,16 +103,29 @@ body::-webkit-scrollbar {
 .case-media {
   width: var(--frame);
   margin-inline: auto;
-  margin-top: var(--inset);
+  margin-top: var(--module-gap);
 }
 
 .case-media:not(:has(+ .case-media)) {
-  margin-bottom: var(--inset);
+  margin-bottom: var(--module-gap);
 }
 
 .case-split {
   column-gap: var(--inset);
-  row-gap: var(--inset);
+  row-gap: var(--module-gap);
+}
+
+/* Case prose. Margin (not padding) so it collapses with .case-media into one gap. */
+.case-copy {
+  padding-inline: var(--inset);
+  margin-block: var(--module-gap);
+}
+
+@media (min-width: 1024px) {
+  .case-copy {
+    margin-block: 0;
+    padding-block: 4rem;
+  }
 }
 
 img.case-media,

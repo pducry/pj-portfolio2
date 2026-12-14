@@ -115,7 +115,7 @@ function VisualDesignContent() {
         <span className="text-sm text-muted whitespace-nowrap">{t.roles["Design Manager"]}</span>
       </div>
 
-      <div className="px-[var(--inset)] py-16">
+      <div className="case-copy">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{vd.intro1}</p>
           <p className="text-base leading-snug text-foreground/70">{vd.intro2}</p>

@@ -130,7 +130,7 @@ function MotionFoundationsContent() {
       </div>
 
       {/* Intro */}
-      <div className="px-[var(--inset)] py-16">
+      <div className="case-copy">
         <div className="max-w-xl space-y-6">
           <p className="text-base leading-snug text-foreground/70">{mp.intro1}</p>
           <p className="text-base leading-snug text-foreground/70">{mp.intro2}</p>
