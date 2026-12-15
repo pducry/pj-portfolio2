@@ -95,11 +95,6 @@ export default function MyPhonePage() {
           src="/projects/my-phone/object.webp"
           alt="My Phone with the Omni camera module set on the body and a mountain on the screen"
         />
-
-        <Still
-          src="/projects/my-phone/bodies.webp"
-          alt="Two My Phone bodies side by side, the shorter one with the corner camera and the taller one with the camera bar"
-        />
       </div>
 
       <WorksFooter current="My Phone" />
