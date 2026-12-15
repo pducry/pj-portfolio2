@@ -15,6 +15,7 @@ function GalleryImage({
   width = 1920,
   height = 1080,
   fillCell = false,
+  sizes = "(max-width: 1024px) 100vw, 50vw",
 }: {
   src: string;
   alt: string;
@@ -22,6 +23,7 @@ function GalleryImage({
   height?: number;
   /** In two-column rows: stretch to the cell height and crop, so both images align. */
   fillCell?: boolean;
+  sizes?: string;
 }) {
   return (
     <div className={fillCell ? "overflow-hidden w-full h-full" : "overflow-hidden w-full"}>
@@ -31,7 +33,7 @@ function GalleryImage({
         width={width}
         height={height}
         className={fillCell ? "w-full h-full object-cover" : "w-full h-auto object-cover"}
-        sizes="(max-width: 1024px) 100vw, 50vw"
+        sizes={sizes}
       />
     </div>
   );
@@ -72,7 +74,7 @@ function ArtDirectionContent() {
         </div>
       </div>
 
-      {/* Gallery: rhythm: full / 2col / 2col / full / 2col / 2col / full / full / text / video */}
+      {/* Gallery: rhythm: full / 2col / 2col / 2col / 2col / 2col / full / full / 3col / text / video */}
       <div>
 
         {/* 7: full width hero */}
@@ -158,6 +160,42 @@ function ArtDirectionContent() {
         <Reveal className="case-media">
           <div>
             <GalleryImage src="/projects/art-direction/ad_17.jpg" alt="Mercado Pago campaign collage with payments, a video call and everyday moments" width={2537} height={1160} />
+          </div>
+        </Reveal>
+
+        {/* 18+19+20: exclusive three-column phone mockups */}
+        <Reveal className="case-media">
+          <div className="case-split grid grid-cols-1 md:grid-cols-3">
+            <div>
+              <GalleryImage
+                src="/projects/art-direction/ad_18.jpg"
+                alt="Mercado Pago phone: instant loans campaign, two people carrying a yellow sofa across a crosswalk"
+                width={853}
+                height={1024}
+                fillCell
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+            </div>
+            <div>
+              <GalleryImage
+                src="/projects/art-direction/ad_19.png"
+                alt="Mercado Pago phone: life insurance, a father holding a sleeping baby"
+                width={3000}
+                height={3600}
+                fillCell
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+            </div>
+            <div>
+              <GalleryImage
+                src="/projects/art-direction/ad_20.jpg"
+                alt="Mercado Pago phone: savings pots, a hand holding a phone over an open suitcase"
+                width={853}
+                height={1024}
+                fillCell
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+            </div>
           </div>
         </Reveal>
 
