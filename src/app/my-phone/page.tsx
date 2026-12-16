@@ -95,6 +95,11 @@ export default function MyPhonePage() {
           src="/projects/my-phone/object.webp"
           alt="My Phone with the Omni camera module set on the body and a mountain on the screen"
         />
+
+        <Still
+          src="/projects/my-phone/signage.png"
+          alt="The My Phone mark and wordmark on a frosted glass office door"
+        />
       </div>
 
       <WorksFooter current="My Phone" />
