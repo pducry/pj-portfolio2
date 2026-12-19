@@ -77,6 +77,11 @@ export default function MyPhonePage() {
         />
 
         <Still
+          src="/projects/my-phone/wordmark.png"
+          alt="My Phone wordmark on white and on black"
+        />
+
+        <Still
           src="/projects/my-phone/tablet.webp"
           alt="My Phone site on a tablet: The phone that last long forever"
         />
