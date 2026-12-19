@@ -152,12 +152,12 @@ function UxSummitContent() {
         <SectionText label={ux.evolutionLabel} text={ux.evolutionText} />
 
         {/* Slide backgrounds, automatic side-scrolling carousel */}
-        <Reveal className="case-media">
+        <Reveal className="case-media case-marquee" y={0}>
           <div className="overflow-hidden">
             <div className="flex w-max animate-marquee">
               {[0, 1].map((dup) =>
                 [1, 2, 3, 4].map((i) => (
-                  <div key={`${dup}-${i}`} className="h-[12.88rem] lg:h-[19.32rem] shrink-0 border-r border-border">
+                  <div key={`${dup}-${i}`} className="mr-[var(--inset)] h-[12.88rem] shrink-0 lg:h-[19.32rem]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={asset(`/images/uxevolve/bg-${i}.jpg`)}
