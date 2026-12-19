@@ -15,7 +15,6 @@ type Media =
 /** Slides and background loops from the deck, all 16:9. */
 const slideColors: Media   = { kind: "image", src: "/images/uxevolve/slide-1.jpg", alt: "UxEvolve deck: color proposal with the two yellows, black and white" };
 const slideType: Media     = { kind: "image", src: "/images/uxevolve/slide-2.jpg", alt: "UxEvolve deck: typography, Mercado Livre sans serif" };
-const slideBadge: Media    = { kind: "image", src: "/images/uxevolve/slide-3.jpg", alt: "UxEvolve badge on white and on black" };
 const slideIndices: Media  = { kind: "image", src: "/images/uxevolve/slide-4.jpg", alt: "UxEvolve deck: relevant indices, big numbers on yellow, blue and black" };
 const slideAI: Media       = { kind: "image", src: "/images/uxevolve/slide-5.jpg", alt: "UxEvolve deck: AI innovations from the Mercado Pago UX team" };
 const slideMeeting: Media  = { kind: "image", src: "/images/uxevolve/slide-6.jpg", alt: "UxEvolve deck: annual UX meeting section opener over the yellow wave" };
@@ -121,17 +120,11 @@ function UxSummitContent() {
         </div>
       </Reveal>
 
-      {/* Visual identity: concept, foundations, badge (flush under the opener, no gap) */}
+      {/* Visual identity: concept and foundations (flush under the opener, no gap) */}
       <div>
         <SectionText label={`${ux.visualLabel} · ${ux.conceptLabel}`} text={ux.conceptText} />
 
         <TwoCol items={[slideColors, slideType]} />
-
-        <Reveal className="case-media">
-          <div>
-            <MediaCell m={slideBadge} />
-          </div>
-        </Reveal>
 
         {/* Separators: the transition loops, each paired with the slide that uses its background */}
         <SectionText label={ux.separatorsLabel} text={ux.separatorsText} />
