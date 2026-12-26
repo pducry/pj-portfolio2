@@ -47,6 +47,13 @@ const imgFooter: Img = {
   height: 3276,
 };
 
+const imgTagZulMonitor: Img = {
+  src: "/projects/estapar/estapar-tag-zul-monitor.webp",
+  alt: "Estapar website: Tag Zul+ landing page on a desktop monitor, with a driver beside a car",
+  width: 1024,
+  height: 576,
+};
+
 function GalleryImage({ img }: { img: Img }) {
   return (
     <div className="overflow-hidden w-full">
@@ -163,6 +170,12 @@ function EstaparContent() {
         <Reveal className="case-media">
           <div>
             <GalleryImage img={imgFooter} />
+          </div>
+        </Reveal>
+
+        <Reveal className="case-media">
+          <div>
+            <GalleryImage img={imgTagZulMonitor} />
           </div>
         </Reveal>
       </div>
