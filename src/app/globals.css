@@ -10,6 +10,8 @@
   /* Shared edge for text and images. Fixed so it stays in proportion with the 18px type. */
   --inset: 40px;
   --frame: calc(100% - 2 * var(--inset));
+  /* Case media sits at 65% of the inset frame, centered on the page. */
+  --media-scale: 0.65;
   /* Vertical rhythm between case copy and media. Tighter on small screens. */
   --module-gap: 24px;
 }
@@ -99,9 +101,9 @@ body::-webkit-scrollbar {
   animation: fade-in 0.4s ease-out both;
 }
 
-/* Internal case media. The frame uses the same inset as the text, on every side. */
+/* Internal case media. 65% of the inset frame, centered on the page, aspect ratio kept. */
 .case-media {
-  width: var(--frame);
+  width: calc(var(--frame) * var(--media-scale));
   margin-inline: auto;
   margin-top: var(--module-gap);
 }
@@ -159,11 +161,11 @@ video.case-media {
   will-change: transform;
 }
 
-/* Full-bleed strip on small screens so slides actually cross the viewport. */
+/* On small screens the marquee keeps the original inset frame so a reduced slide still fits. */
 @media (max-width: 1023px) {
   .case-media.case-marquee {
-    width: 100%;
-    margin-inline: 0;
+    width: var(--frame);
+    margin-inline: auto;
   }
 
   .animate-marquee {

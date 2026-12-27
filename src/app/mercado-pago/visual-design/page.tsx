@@ -73,7 +73,7 @@ function InvestmentsMarquee() {
           imgsInvest.map((img) => (
             <div
               key={`${dup}-${img.src}`}
-              className="mr-[var(--inset)] h-[12.95rem] shrink-0 lg:h-[29.44rem]"
+              className="mr-[var(--inset)] h-[8.42rem] shrink-0 lg:h-[19.14rem]"
               style={{ aspectRatio: `${img.width} / ${img.height}` }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -193,7 +193,7 @@ function VisualDesignContent() {
           </div>
         </Reveal>
 
-        {/* Investments carousel. Full-bleed and smaller on mobile so two slides cross the screen, like desktop. */}
+        {/* Investments carousel. Slides are 35% smaller; on mobile the strip keeps the inset frame so a slide still fits. */}
         <Reveal className="case-media case-marquee" y={0}>
           <InvestmentsMarquee />
         </Reveal>
