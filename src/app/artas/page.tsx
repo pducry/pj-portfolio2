@@ -48,7 +48,7 @@ export default function ArtasPage() {
       </div>
 
       {/* Stack */}
-      <div className="px-[var(--inset)] py-4 flex flex-wrap items-center gap-2">
+      <div className="case-meta px-[var(--inset)] py-4 flex flex-wrap items-center gap-2">
         {stack.map((tag) => (
           <span key={tag} className="rounded-full border border-border px-3 py-1 text-xs text-muted">
             {tag}
