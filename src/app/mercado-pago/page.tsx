@@ -51,7 +51,7 @@ function MercadoPagoContent() {
   const t = translations[lang];
 
   return (
-    <div className="case-page animate-fade-in">
+    <div className="animate-fade-in">
       <SiteHeader />
 
       {/* Back */}
