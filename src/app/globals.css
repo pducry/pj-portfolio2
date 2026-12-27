@@ -127,7 +127,7 @@ body::-webkit-scrollbar {
   margin-block: var(--module-gap);
 }
 
-/* Other case text uses the same column. The header and the works list keep the page inset. */
+/* Other case text uses the same column. The header, works list, back link, and project meta keep the page inset. */
 .case-page .px-\[var\(--inset\)\] {
   box-sizing: border-box;
   width: var(--case-col);
@@ -137,7 +137,8 @@ body::-webkit-scrollbar {
 }
 
 .case-page > header.px-\[var\(--inset\)\],
-.case-page .works-footer .px-\[var\(--inset\)\] {
+.case-page .works-footer .px-\[var\(--inset\)\],
+.case-page .case-meta.px-\[var\(--inset\)\] {
   width: auto;
   max-width: none;
   margin-inline: 0;
