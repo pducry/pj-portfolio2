@@ -118,13 +118,18 @@ body::-webkit-scrollbar {
   row-gap: var(--module-gap);
 }
 
-/* Case prose. Same column as the images, so the text starts on the image's left edge. */
+/* Case prose. Margin (not padding) so it collapses with .case-media into one gap. */
 .case-copy {
+  padding-inline: var(--inset);
+  margin-block: var(--module-gap);
+}
+
+/* On case pages with images, prose shares the image column and starts on the image's left edge. */
+.case-page .case-copy {
   width: var(--case-col);
   max-width: none;
   margin-inline: auto;
   padding-inline: 0;
-  margin-block: var(--module-gap);
 }
 
 /* Other case text uses the same column. The header, works list, back link, and project meta keep the page inset. */
