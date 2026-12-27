@@ -29,14 +29,14 @@ export default function SutePage() {
       <SiteHeader />
 
       {/* Back */}
-      <div className="px-[var(--inset)] pt-1 pb-4">
+      <div className="case-meta px-[var(--inset)] pt-1 pb-4">
         <Link href="/works" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors">
           {t.common.backToWorks}
         </Link>
       </div>
 
       {/* Title + meta */}
-      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
+      <div className="case-meta px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
         <span className="text-base text-foreground whitespace-nowrap">Sute</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.categories["Branding"]}</span>
         <span className="text-sm text-muted whitespace-nowrap">2025</span>

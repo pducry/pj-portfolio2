@@ -112,7 +112,7 @@ function MotionFoundationsContent() {
       <SiteHeader />
 
       {/* Back */}
-      <div className="px-[var(--inset)] pt-1 pb-4">
+      <div className="case-meta px-[var(--inset)] pt-1 pb-4">
         <Link
           href="/mercado-pago"
           className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors"
@@ -122,7 +122,7 @@ function MotionFoundationsContent() {
       </div>
 
       {/* Title + meta */}
-      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
+      <div className="case-meta px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
         <span className="text-base text-foreground whitespace-nowrap">Motion Foundations</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.categories["Design System"]}</span>
         <span className="text-sm text-muted whitespace-nowrap">2026</span>

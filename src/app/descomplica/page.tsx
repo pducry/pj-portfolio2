@@ -159,7 +159,7 @@ function DescomplicaContent() {
     <div className="case-page animate-fade-in">
       <SiteHeader />
 
-      <div className="px-[var(--inset)] pt-1 pb-4">
+      <div className="case-meta px-[var(--inset)] pt-1 pb-4">
         <Link
           href="/works"
           className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors"
@@ -168,7 +168,7 @@ function DescomplicaContent() {
         </Link>
       </div>
 
-      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
+      <div className="case-meta px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
         <span className="text-base text-foreground whitespace-nowrap">Descomplica</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.categories["Branding"]}</span>
         <span className="text-sm text-muted whitespace-nowrap">2022</span>

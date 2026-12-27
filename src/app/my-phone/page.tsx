@@ -36,13 +36,13 @@ export default function MyPhonePage() {
     <div className="case-page animate-fade-in">
       <SiteHeader />
 
-      <div className="px-[var(--inset)] pt-1 pb-4">
+      <div className="case-meta px-[var(--inset)] pt-1 pb-4">
         <Link href="/works" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors">
           {t.common.backToWorks}
         </Link>
       </div>
 
-      <div className="px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
+      <div className="case-meta px-[var(--inset)] border-t border-border py-4 flex flex-wrap items-baseline gap-x-10 gap-y-1">
         <span className="text-base text-foreground whitespace-nowrap">My Phone</span>
         <span className="text-sm text-muted whitespace-nowrap">{t.categories["Product Design"]}</span>
         <span className="text-sm text-muted whitespace-nowrap">2026</span>
