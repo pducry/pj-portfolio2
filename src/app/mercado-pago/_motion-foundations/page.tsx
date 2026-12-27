@@ -89,7 +89,7 @@ function VideoClip({
         muted
         loop
         playsInline
-        className="mx-auto block h-auto w-[52.33%] bg-foreground/5"
+        className="mx-auto block h-auto w-[60.18%] bg-foreground/5"
       />
       <div className="space-y-1 pt-3">
         <div className="flex items-baseline justify-between gap-2">
@@ -108,7 +108,7 @@ function MotionFoundationsContent() {
   const mp = t.pages.motionFoundations;
 
   return (
-    <div className="animate-fade-in">
+    <div className="case-page animate-fade-in">
       <SiteHeader />
 
       {/* Back */}

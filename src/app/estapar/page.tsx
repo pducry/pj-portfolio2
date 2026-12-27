@@ -90,7 +90,7 @@ function EstaparContent() {
   const c = t.pages.estapar;
 
   return (
-    <div className="animate-fade-in">
+    <div className="case-page animate-fade-in">
       <SiteHeader />
 
       <div className="px-[var(--inset)] pt-1 pb-4">

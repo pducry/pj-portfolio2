@@ -23,7 +23,7 @@ export default function CombustionPage() {
   const t = translations[lang];
 
   return (
-    <div className="w-full">
+    <div className="case-page w-full">
 
       {/* Fixed header */}
       <SiteHeader />

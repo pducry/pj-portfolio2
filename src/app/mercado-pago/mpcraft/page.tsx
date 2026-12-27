@@ -15,7 +15,7 @@ function MPCraftContent() {
   const mp = t.pages.mpcraft;
 
   return (
-    <div className="animate-fade-in">
+    <div className="case-page animate-fade-in">
       <SiteHeader />
 
       {/* Back */}
@@ -116,7 +116,7 @@ function MPCraftContent() {
           <div className="px-[var(--inset)] py-3">
             <span className="text-sm text-foreground/30">{mp.agenticLabel}</span>
           </div>
-          <div className="case-copy max-w-xl">
+          <div className="case-copy">
             <p className="text-sm text-muted leading-snug">{mp.agenticIntro}</p>
           </div>
           <div>
