@@ -150,7 +150,7 @@ function UxSummitContent() {
             <div className="flex w-max animate-marquee">
               {[0, 1].map((dup) =>
                 [1, 2, 3, 4].map((i) => (
-                  <div key={`${dup}-${i}`} className="mr-[var(--inset)] h-[12.88rem] shrink-0 lg:h-[19.32rem]">
+                  <div key={`${dup}-${i}`} className="mr-[var(--inset)] h-[8.37rem] shrink-0 lg:h-[12.56rem]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={asset(`/images/uxevolve/bg-${i}.jpg`)}

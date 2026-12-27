@@ -237,7 +237,7 @@ export default function Bio() {
         </div>
       </div>
 
-      {/* Automatic opener, after Professional Skills. Full width on mobile; 86.94% with matching gutter from the desktop breakpoint. */}
+      {/* Automatic opener, after Professional Skills. 65% of the previous size, centered; desktop gutter matches the leftover side space. */}
       <Reveal>
         <div className="mt-16 border-t border-border lg:mt-20">
           <video
@@ -246,7 +246,7 @@ export default function Bio() {
             muted
             loop
             playsInline
-            className="mx-auto block h-auto w-full lg:my-[6.53%] lg:w-[86.94%]"
+            className="mx-auto block h-auto w-[65%] lg:my-[21.74%] lg:w-[56.511%]"
           />
         </div>
       </Reveal>
