@@ -45,7 +45,7 @@ function ArtDirectionContent() {
   const ad = t.pages.artDirection;
 
   return (
-    <div className="animate-fade-in">
+    <div className="case-page animate-fade-in">
       <SiteHeader />
 
       {/* Back */}

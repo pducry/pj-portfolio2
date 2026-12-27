@@ -77,7 +77,7 @@ function UxSummitContent() {
   const ux = t.pages.uxEvolve;
 
   return (
-    <div className="animate-fade-in">
+    <div className="case-page animate-fade-in">
       <SiteHeader />
 
       {/* Back */}
@@ -150,7 +150,7 @@ function UxSummitContent() {
             <div className="flex w-max animate-marquee">
               {[0, 1].map((dup) =>
                 [1, 2, 3, 4].map((i) => (
-                  <div key={`${dup}-${i}`} className="mr-[var(--inset)] h-[8.37rem] shrink-0 lg:h-[12.56rem]">
+                  <div key={`${dup}-${i}`} className="mr-[var(--inset)] h-[9.626rem] shrink-0 lg:h-[14.444rem]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={asset(`/images/uxevolve/bg-${i}.jpg`)}

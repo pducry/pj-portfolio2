@@ -73,7 +73,7 @@ function InvestmentsMarquee() {
           imgsInvest.map((img) => (
             <div
               key={`${dup}-${img.src}`}
-              className="mr-[var(--inset)] h-[8.42rem] shrink-0 lg:h-[19.14rem]"
+              className="mr-[var(--inset)] h-[9.683rem] shrink-0 lg:h-[22.011rem]"
               style={{ aspectRatio: `${img.width} / ${img.height}` }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -96,7 +96,7 @@ function VisualDesignContent() {
   const vd = t.pages.visualDesign;
 
   return (
-    <div className="animate-fade-in">
+    <div className="case-page animate-fade-in">
       <SiteHeader />
 
       <div className="px-[var(--inset)] pt-1 pb-4">

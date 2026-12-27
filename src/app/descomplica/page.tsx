@@ -156,7 +156,7 @@ function DescomplicaContent() {
   const c = t.pages.descomplica;
 
   return (
-    <div className="animate-fade-in">
+    <div className="case-page animate-fade-in">
       <SiteHeader />
 
       <div className="px-[var(--inset)] pt-1 pb-4">

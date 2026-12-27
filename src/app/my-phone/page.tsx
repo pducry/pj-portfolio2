@@ -33,7 +33,7 @@ export default function MyPhonePage() {
   const c = t.pages.myPhone;
 
   return (
-    <div className="animate-fade-in">
+    <div className="case-page animate-fade-in">
       <SiteHeader />
 
       <div className="px-[var(--inset)] pt-1 pb-4">
