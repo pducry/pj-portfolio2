@@ -89,7 +89,7 @@ function VideoClip({
         muted
         loop
         playsInline
-        className="mx-auto block h-auto w-[60.18%] bg-foreground/5"
+        className="mx-auto block h-auto w-[80.5%] bg-foreground/5 lg:w-[60.18%]"
       />
       <div className="space-y-1 pt-3">
         <div className="flex items-baseline justify-between gap-2">
