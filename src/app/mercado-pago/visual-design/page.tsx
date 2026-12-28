@@ -193,6 +193,28 @@ function VisualDesignContent() {
           </div>
         </Reveal>
 
+        <Reveal className="case-media">
+          <div>
+            <GalleryImage
+              src="/projects/visual-design/vd_15.png"
+              alt="New UI Kit: Conta Negócio, sell and manage your business with Point devices, a card, and management tools"
+              width={654}
+              height={1024}
+            />
+          </div>
+        </Reveal>
+
+        <Reveal className="case-media">
+          <div>
+            <GalleryImage
+              src="/projects/visual-design/vd_16.png"
+              alt="New UI Kit: Você tem tudo para ganhar com Mercado Pago"
+              width={1024}
+              height={540}
+            />
+          </div>
+        </Reveal>
+
         {/* Investments carousel. Slides are 35% smaller; on mobile the strip keeps the inset frame so a slide still fits. */}
         <Reveal className="case-media case-marquee" y={0}>
           <InvestmentsMarquee />
