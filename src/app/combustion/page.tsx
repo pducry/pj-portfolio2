@@ -76,29 +76,25 @@ export default function CombustionPage() {
       <div className="lg:ml-[40%] pt-[57px]">
 
         {/* Mobile info */}
-        <div className="lg:hidden">
-          <div className="case-meta px-[var(--inset)] space-y-6">
-            <h1 className="text-3xl font-semibold tracking-tight">Combustion</h1>
-            <div className="flex flex-wrap gap-x-6 gap-y-3">
-              <div>
-                <p className="text-[10px] uppercase tracking-widest text-muted">{t.common.year}</p>
-                <p className="text-sm">2024</p>
-              </div>
-              <div>
-                <p className="text-[10px] uppercase tracking-widest text-muted">{t.common.role}</p>
-                <p className="text-sm">{t.roles["Creative Direction"]}</p>
-              </div>
+        <div className="lg:hidden case-copy space-y-6">
+          <h1 className="text-3xl font-semibold tracking-tight">Combustion</h1>
+          <div className="flex flex-wrap gap-x-6 gap-y-3">
+            <div>
+              <p className="text-[10px] uppercase tracking-widest text-muted">{t.common.year}</p>
+              <p className="text-sm">2024</p>
             </div>
-            <Link href="/works" className="inline-flex items-center gap-2 text-xs text-muted">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M19 12H5M5 12l7-7M5 12l7 7" />
-              </svg>
-              {t.common.backToWorksBtn}
-            </Link>
+            <div>
+              <p className="text-[10px] uppercase tracking-widest text-muted">{t.common.role}</p>
+              <p className="text-sm">{t.roles["Creative Direction"]}</p>
+            </div>
           </div>
-          <div className="case-copy">
-            <p className="text-sm text-muted leading-relaxed">{t.pages.combustion.descMobile}</p>
-          </div>
+          <p className="text-sm text-muted leading-relaxed">{t.pages.combustion.descMobile}</p>
+          <Link href="/works" className="inline-flex items-center gap-2 text-xs text-muted">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M19 12H5M5 12l7-7M5 12l7 7" />
+            </svg>
+            {t.common.backToWorksBtn}
+          </Link>
         </div>
 
         {/* Images */}
