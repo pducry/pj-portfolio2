@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pedro Julien — Portfolio
 
-## Getting Started
+Portfólio de Pedro Julien, design leader e diretor criativo. O site está na versão 26.2 e publicado em [pducry.github.io/pj-portfolio2](https://pducry.github.io/pj-portfolio2/).
 
-First, run the development server:
+A rota inicial redireciona para Works. O site está disponível em inglês e português, com temas claro e escuro. Um password gate cobre o site, e os cases de Mercado Pago usam um gate separado.
+
+## Páginas
+
+- `/works` — índice de projetos, experiência e contato
+- `/playground` — galeria de imagens
+- `/contact` — sobre e contato
+- `/mercado-pago` — cases de Mercado Pago: New UI Kit, Art Direction, UxEvolve e MPCraft
+- Cases: Mude, Caju, Estapar, My Phone, Artas, Descomplica
+
+## Stack
+
+- Next.js 16 com export estático
+- React 19
+- Tailwind CSS 4
+- Framer Motion
+
+## Desenvolvimento local
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O build de produção gera o site estático em `out/`. Em produção, rotas e arquivos usam o base path `/pj-portfolio2`.
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
+Cada push em `main` executa [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) e publica o site no GitHub Pages.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Atualizações recentes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- 29 dez 2026 — Novos módulos Conta Negócio e “Você tem tudo para ganhar com Mercado Pago” no case New UI Kit. [#88](https://github.com/pducry/pj-portfolio2/pull/88)
+- 29 dez 2026 — No mobile, textos, imagens e vídeos dos projetos usam a largura total, com o padding de 40px do site. [#89](https://github.com/pducry/pj-portfolio2/pull/89)
+- 27 dez 2026 — Restauração das pills do Artas, do layout do índice de Mercado Pago, do inset do link Works e dos metadados, e do vídeo de Works. [#83](https://github.com/pducry/pj-portfolio2/pull/83), [#84](https://github.com/pducry/pj-portfolio2/pull/84), [#85](https://github.com/pducry/pj-portfolio2/pull/85), [#86](https://github.com/pducry/pj-portfolio2/pull/86)
+- 27 dez 2026 — Mídia de Works e dos cases reduzida em 35% no desktop. [#82](https://github.com/pducry/pj-portfolio2/pull/82)
+- 26 dez 2026 — Mockup do monitor Tag Zul+ como última imagem do case Estapar. [#81](https://github.com/pducry/pj-portfolio2/pull/81)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O histórico completo está em [CHANGELOG.md](CHANGELOG.md).
