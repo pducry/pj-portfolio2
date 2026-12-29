@@ -73,7 +73,7 @@ function InvestmentsMarquee() {
           imgsInvest.map((img) => (
             <div
               key={`${dup}-${img.src}`}
-              className="mr-[var(--inset)] h-[9.683rem] shrink-0 lg:h-[22.011rem]"
+              className="mr-[var(--inset)] h-[12.95rem] shrink-0 lg:h-[22.011rem]"
               style={{ aspectRatio: `${img.width} / ${img.height}` }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
