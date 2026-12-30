@@ -25,20 +25,19 @@ const imgStudio: Img = {
   height: 1600,
 };
 
-const imgsStreet: readonly [Img, Img] = [
-  {
-    src: "/projects/descomplica/descomplica-3.jpg",
-    alt: "Descomplica brand campaign: student balancing on a wall in the city, looking at a phone",
-    width: 1600,
-    height: 2400,
-  },
-  {
-    src: "/projects/descomplica/descomplica-4.jpg",
-    alt: "Descomplica brand campaign: student with yellow backpack and headphones walking down a ramp with a phone",
-    width: 1600,
-    height: 2400,
-  },
-];
+const imgStreetWall: Img = {
+  src: "/projects/descomplica/descomplica-3.jpg",
+  alt: "Descomplica brand campaign: student balancing on a wall in the city, looking at a phone",
+  width: 1600,
+  height: 2400,
+};
+
+const imgStreetRamp: Img = {
+  src: "/projects/descomplica/descomplica-4.jpg",
+  alt: "Descomplica brand campaign: student with yellow backpack and headphones walking down a ramp with a phone",
+  width: 1600,
+  height: 2400,
+};
 
 const imgNight: Img = {
   src: "/projects/descomplica/descomplica-5.jpg",
@@ -47,20 +46,19 @@ const imgNight: Img = {
   height: 1600,
 };
 
-const imgsBrandSystem: readonly [Img, Img] = [
-  {
-    src: "/projects/descomplica/descomplica-6.webp",
-    alt: "Descomplica brand guidelines: typography and color usage boards in green, black and white",
-    width: 1920,
-    height: 1080,
-  },
-  {
-    src: "/projects/descomplica/descomplica-7.webp",
-    alt: "Descomplica brand: pin button with the layered d symbol",
-    width: 1920,
-    height: 1080,
-  },
-];
+const imgGuidelines: Img = {
+  src: "/projects/descomplica/descomplica-6.webp",
+  alt: "Descomplica brand guidelines: typography and color usage boards in green, black and white",
+  width: 1920,
+  height: 1080,
+};
+
+const imgPin: Img = {
+  src: "/projects/descomplica/descomplica-7.webp",
+  alt: "Descomplica brand: pin button with the layered d symbol",
+  width: 1920,
+  height: 1080,
+};
 
 const imgIllustration: Img = {
   src: "/projects/descomplica/descomplica-8.webp",
@@ -97,15 +95,12 @@ const imgDesignSystem: Img = {
   height: 1874,
 };
 
-const imgsPlatform: readonly [Img, Img] = [
-  {
-    src: "/projects/descomplica/descomplica-11.webp",
-    alt: "Descomplica platform: student watching a recorded class on a laptop in a cafe",
-    width: 2121,
-    height: 1414,
-  },
-  imgNight,
-];
+const imgPlatform: Img = {
+  src: "/projects/descomplica/descomplica-11.webp",
+  alt: "Descomplica platform: student watching a recorded class on a laptop in a cafe",
+  width: 2121,
+  height: 1414,
+};
 
 function GalleryImage({ img, priority = false }: { img: Img; priority?: boolean }) {
   return (
@@ -119,19 +114,6 @@ function GalleryImage({ img, priority = false }: { img: Img; priority?: boolean 
         sizes="100vw"
         priority={priority}
       />
-    </div>
-  );
-}
-
-/** Two images side by side on desktop, stacked on mobile. Pair images of the same aspect ratio. */
-function TwoCol({ imgs }: { imgs: readonly [Img, Img] }) {
-  return (
-    <div className="case-media case-split grid grid-cols-1 md:grid-cols-2">
-      {imgs.map((img) => (
-        <Reveal key={img.src}>
-          <GalleryImage img={img} />
-        </Reveal>
-      ))}
     </div>
   );
 }
@@ -197,7 +179,17 @@ function DescomplicaContent() {
           </div>
         </Reveal>
 
-        <TwoCol imgs={imgsBrandSystem} />
+        <Reveal className="case-media">
+          <div>
+            <GalleryImage img={imgGuidelines} />
+          </div>
+        </Reveal>
+
+        <Reveal className="case-media">
+          <div>
+            <GalleryImage img={imgPin} />
+          </div>
+        </Reveal>
 
         <Reveal className="case-media">
           <div>
@@ -207,7 +199,17 @@ function DescomplicaContent() {
 
         <TextBlock paragraphs={[c.campaign1, c.campaign2]} />
 
-        <TwoCol imgs={imgsStreet} />
+        <Reveal className="case-media">
+          <div>
+            <GalleryImage img={imgStreetWall} />
+          </div>
+        </Reveal>
+
+        <Reveal className="case-media">
+          <div>
+            <GalleryImage img={imgStreetRamp} />
+          </div>
+        </Reveal>
 
         <Reveal className="case-media">
           <div>
@@ -229,7 +231,17 @@ function DescomplicaContent() {
           </div>
         </Reveal>
 
-        <TwoCol imgs={imgsPlatform} />
+        <Reveal className="case-media">
+          <div>
+            <GalleryImage img={imgPlatform} />
+          </div>
+        </Reveal>
+
+        <Reveal className="case-media">
+          <div>
+            <GalleryImage img={imgNight} />
+          </div>
+        </Reveal>
 
         <Reveal className="case-media">
           <div>
